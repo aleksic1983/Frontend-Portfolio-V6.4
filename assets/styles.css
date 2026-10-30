@@ -100,7 +100,7 @@
 .visual-label,.visual-pin{position:absolute;z-index:2;font-size:9px;font-weight:750;letter-spacing:.13em;color:#4c6a55;background:#f9fbf7e8;border:1px solid #dbe5dc;border-radius:4px;padding:6px 8px}
 .visual-label{top:17px;left:17px}.visual-pin{top:37%;right:12%;letter-spacing:0;color:#fff;background:#49715d;border-color:#49715d}
 .secondary-body .project-meta{margin-bottom:16px}.secondary-body .project-meta span{font-size:9px}.secondary-body .tags{margin:15px 0 20px}.secondary-actions{display:flex;gap:22px;flex-wrap:wrap}
-.certificates{margin-top:36px;padding-top:26px;border-top:1px solid #dfe2db}.certificates>h3{font-size:14px;letter-spacing:-.01em;margin:0 0 13px}.certificate-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.certificate-item{display:flex;flex-direction:column;gap:3px;background:#fff;border:1px solid #e2e5de;border-radius:5px;padding:12px 13px}.certificate-item span{color:#78847b;font-size:10px}.certificate-item strong{font-size:12px;font-weight:650;line-height:1.45}
+.certificates{margin-top:36px;padding-top:26px;border-top:1px solid #dfe2db}.certificates>h3{font-size:14px;letter-spacing:-.01em;margin:0 0 13px}.certificate-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.certificate-item{display:flex;flex-direction:column;gap:3px;background:#fff;border:1px solid #e2e5de;border-radius:5px;padding:12px 13px;transition:border-color .2s,transform .2s}.certificate-item:hover{border-color:#9db2a2;transform:translateY(-2px)}.certificate-item:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.certificate-item>span{color:#78847b;font-size:10px}.certificate-item strong{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;font-weight:650;line-height:1.45}.certificate-arrow{color:var(--accent);font-size:13px}
 @media(max-width:850px){.certificate-list{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.secondary-actions{flex-direction:column;gap:14px;align-items:flex-start}.certificate-list{grid-template-columns:1fr}}
 /* 3D Real Estate case study */
@@ -218,3 +218,9 @@
 .project-feature:not(.real-estate-feature):not(.qr-ordering-feature) .tags{margin-top:18px}
 @media(max-width:850px){.project-feature:not(.real-estate-feature):not(.qr-ordering-feature){grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:440px}.project-feature:not(.real-estate-feature):not(.qr-ordering-feature)>.sol-real-art{min-height:440px;padding:22px}.project-feature:not(.real-estate-feature):not(.qr-ordering-feature)>.project-content{padding:30px 26px}}
 @media(max-width:620px){.project-feature:not(.real-estate-feature):not(.qr-ordering-feature){grid-template-columns:1fr;min-height:0}.project-feature:not(.real-estate-feature):not(.qr-ordering-feature)>.sol-real-art{min-height:0;aspect-ratio:1.08;padding:18px}.project-feature:not(.real-estate-feature):not(.qr-ordering-feature)>.sol-real-art>.sol-feature-admin{width:88%;max-height:none}.project-feature:not(.real-estate-feature):not(.qr-ordering-feature)>.sol-real-art>.sol-feature-customer{right:6%;top:50%;bottom:auto;width:29%;height:auto;max-height:82%;object-fit:contain;border-width:4px;border-radius:16px;transform:translateY(-50%)}.project-feature:not(.real-estate-feature):not(.qr-ordering-feature)>.project-content{padding:27px 22px 31px}.project-feature:not(.real-estate-feature):not(.qr-ordering-feature)>.project-content h3{font-size:25px}}
+
+
+/* Full-name portfolio wordmark */
+.wordmark{white-space:nowrap;flex-shrink:0;letter-spacing:-.055em}
+@media(max-width:620px){.wordmark{font-size:20px}.site-nav{gap:15px}}
+@media(max-width:380px){.wordmark{font-size:18px}.site-nav{gap:11px;font-size:11px}}
