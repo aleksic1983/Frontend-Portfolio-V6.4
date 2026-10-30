@@ -1,0 +1,36 @@
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 64 64"
+>
+    <defs>
+        <linearGradient id="plum" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#3a2030" />
+            <stop offset="1" stop-color="#160e14" />
+        </linearGradient>
+
+        <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ead7aa" />
+            <stop offset="0.5" stop-color="#c6a56b" />
+            <stop offset="1" stop-color="#f0dfb8" />
+        </linearGradient>
+    </defs>
+
+    <rect width="64" height="64" rx="15" fill="url(#plum)" />
+
+    <path
+        d="M44 10A23 23 0 1 0 51 45A20 20 0 1 1 44 10Z"
+        fill="url(#gold)"
+    />
+
+    <text
+        x="34"
+        y="45"
+        fill="url(#gold)"
+        font-family="Georgia, serif"
+        font-size="38"
+        font-weight="600"
+        text-anchor="middle"
+    >
+        L
+    </text>
+</svg>

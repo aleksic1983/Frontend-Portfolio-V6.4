@@ -1,0 +1,1425 @@
+/* SOL by Digital Nest — premium Eclipse theme
+   Design-only layer for Digital Nest Business V3.5.2.
+   No application logic is changed by this stylesheet. */
+
+body.admin-app,
+body.owner-mobile-app {
+  --bg: #0b0907;
+  --surface: #15110d;
+  --surface-soft: #1d1711;
+  --surface-raised: #211a13;
+  --text: #f4eee4;
+  --muted: #a79a87;
+  --line: rgba(222, 190, 125, .16);
+  --line-strong: rgba(222, 190, 125, .32);
+  --brand: #d8b66e;
+  --brand-strong: #f0d28f;
+  --brand-soft: rgba(216, 182, 110, .12);
+  --brand-glow: rgba(236, 190, 92, .22);
+  --success: #7fc59b;
+  --warning: #e6bd6a;
+  --danger: #df8585;
+  --shadow: 0 22px 60px rgba(0, 0, 0, .34);
+  color-scheme: dark;
+  background:
+    radial-gradient(circle at 92% -8%, rgba(224, 177, 80, .12), transparent 28rem),
+    radial-gradient(circle at 18% 105%, rgba(120, 77, 29, .12), transparent 26rem),
+    #0b0907;
+  color: var(--text);
+}
+
+/* ---------- Shared SOL brand mark ---------- */
+body.admin-app .brand-lockup,
+body.owner-mobile-app .brand-lockup { gap: 13px; }
+
+body.admin-app .brand-mark,
+body.owner-mobile-app .brand-mark {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: transparent;
+  font-size: 0;
+  box-shadow: none;
+}
+
+body.admin-app .brand-mark::before,
+body.owner-mobile-app .brand-mark::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 65% 24%, rgba(255, 248, 218, .98) 0 3%, rgba(255, 218, 132, .95) 4%, transparent 13%),
+    conic-gradient(from 205deg,
+      #7c5524 0deg,
+      #d5ad61 72deg,
+      #fff0b0 120deg,
+      #d7a84e 160deg,
+      #6f451c 228deg,
+      #e4bd6e 310deg,
+      #7c5524 360deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 57%, #000 59% 100%);
+  mask: radial-gradient(circle, transparent 0 57%, #000 59% 100%);
+  box-shadow: 0 0 18px rgba(233, 184, 84, .24);
+}
+
+body.admin-app .brand-mark::after,
+body.owner-mobile-app .brand-mark::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 11px;
+  height: 11px;
+  right: 4px;
+  top: 5px;
+  border-radius: 50%;
+  background: #fff4bf;
+  box-shadow:
+    0 0 7px #fff0a8,
+    0 0 16px rgba(255, 206, 100, .9),
+    0 0 28px rgba(220, 153, 43, .58);
+}
+
+body.admin-app .brand-lockup strong,
+body.owner-mobile-app .brand-lockup strong {
+  color: #f5e8cf;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.08rem;
+  font-weight: 500;
+  letter-spacing: .23em;
+  line-height: 1;
+}
+
+body.admin-app .brand-lockup small,
+body.owner-mobile-app .brand-lockup small {
+  margin-top: 5px;
+  color: #a9987e;
+  font-size: .65rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+}
+
+body.admin-app .eyebrow,
+body.owner-mobile-app .eyebrow {
+  color: #d9b66d;
+  letter-spacing: .15em;
+}
+
+/* ---------- Shared controls ---------- */
+body.admin-app .primary-button,
+body.owner-mobile-app .primary-button {
+  color: #171008;
+  border: 1px solid rgba(255, 224, 151, .5);
+  background: linear-gradient(135deg, #a97732 0%, #e7c47c 46%, #c69041 100%);
+  box-shadow: 0 8px 24px rgba(185, 125, 40, .16), inset 0 1px 0 rgba(255,255,255,.42);
+}
+body.admin-app .primary-button:hover,
+body.owner-mobile-app .primary-button:hover {
+  color: #0d0905;
+  background: linear-gradient(135deg, #bf8c40 0%, #f0d393 48%, #d3a24f 100%);
+  box-shadow: 0 10px 30px rgba(213, 158, 72, .22), 0 0 0 1px rgba(244, 206, 130, .08);
+}
+
+body.admin-app .secondary-button,
+body.owner-mobile-app .secondary-button {
+  border: 1px solid rgba(216, 182, 110, .2);
+  background: rgba(216, 182, 110, .09);
+  color: #e2c786;
+  text-decoration: none;
+}
+body.admin-app .secondary-button:hover,
+body.owner-mobile-app .secondary-button:hover { background: rgba(216, 182, 110, .14); }
+
+body.admin-app .ghost-button,
+body.owner-mobile-app .ghost-button {
+  color: #cdb27c;
+  border-color: rgba(216, 182, 110, .2);
+  background: rgba(255,255,255,.018);
+}
+body.admin-app .ghost-button:hover,
+body.owner-mobile-app .ghost-button:hover {
+  border-color: rgba(226, 194, 126, .42);
+  background: rgba(216, 182, 110, .07);
+}
+body.admin-app .danger-button,
+body.owner-mobile-app .danger-button {
+  border: 1px solid rgba(223, 133, 133, .2);
+  background: rgba(139, 56, 56, .15);
+  color: #eda0a0;
+}
+
+body.admin-app .field input,
+body.admin-app .field select,
+body.admin-app .field textarea,
+body.owner-mobile-app .field input,
+body.owner-mobile-app .field select,
+body.owner-mobile-app .field textarea,
+body.admin-app .compact-input,
+body.admin-app .calendar-toolbar input,
+body.admin-app .finance-date-nav input,
+body.admin-app .status-select {
+  border-color: rgba(216, 182, 110, .16);
+  background: rgba(255,255,255,.025);
+  color: var(--text);
+}
+body.admin-app .field input::placeholder,
+body.admin-app .field textarea::placeholder,
+body.owner-mobile-app .field input::placeholder,
+body.owner-mobile-app .field textarea::placeholder { color: #776d5f; }
+body.admin-app .field input:focus,
+body.admin-app .field select:focus,
+body.admin-app .field textarea:focus,
+body.owner-mobile-app .field input:focus,
+body.owner-mobile-app .field select:focus,
+body.owner-mobile-app .field textarea:focus {
+  border-color: #cda95e;
+  box-shadow: 0 0 0 3px rgba(216, 182, 110, .09), 0 0 22px rgba(211, 157, 62, .06);
+}
+
+body.admin-app .pill,
+body.owner-mobile-app .pill {
+  border: 1px solid rgba(216, 182, 110, .11);
+  background: rgba(255,255,255,.035);
+  color: #a99c89;
+}
+body.admin-app .pill.success,
+body.owner-mobile-app .pill.success,
+body.owner-mobile-app .owner-status.completed {
+  border-color: rgba(90, 177, 124, .18);
+  background: rgba(72, 142, 99, .13);
+  color: #89cba2;
+}
+body.admin-app .pill.warning,
+body.owner-mobile-app .pill.warning {
+  border-color: rgba(230, 189, 106, .22);
+  background: rgba(168, 115, 38, .14);
+  color: #e7c275;
+}
+body.admin-app .pill.danger,
+body.owner-mobile-app .pill.danger,
+body.owner-mobile-app .owner-status.cancelled,
+body.owner-mobile-app .owner-status.no_show {
+  border-color: rgba(223, 133, 133, .18);
+  background: rgba(144, 61, 61, .14);
+  color: #e69a9a;
+}
+
+body.admin-app .empty-state,
+body.owner-mobile-app .owner-empty {
+  border-color: rgba(216, 182, 110, .18);
+  background: rgba(216, 182, 110, .025);
+  color: var(--muted);
+}
+
+/* ---------- Admin shell ---------- */
+body.admin-app .admin-layout {
+  grid-template-columns: 260px minmax(0, 1fr);
+  background:
+    radial-gradient(circle at 88% 0, rgba(210, 155, 58, .06), transparent 33rem),
+    #0b0907;
+}
+body.admin-app .sidebar {
+  overflow: hidden;
+  padding: 23px 17px;
+  border-right: 1px solid rgba(222, 190, 125, .13);
+  background:
+    radial-gradient(circle at 30% -4%, rgba(239, 194, 104, .12), transparent 16rem),
+    linear-gradient(180deg, #0e0b08 0%, #100c09 52%, #090705 100%);
+  color: var(--text);
+}
+body.admin-app .sidebar::after {
+  content: "";
+  position: absolute;
+  left: -88px;
+  bottom: -118px;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  border: 1px solid rgba(226, 186, 103, .17);
+  box-shadow: 0 0 50px rgba(205, 143, 47, .08);
+  pointer-events: none;
+}
+body.admin-app .sidebar .brand-mark { width: 55px; height: 55px; }
+body.admin-app .sidebar .brand-lockup strong { font-size: 1.14rem; }
+body.admin-app .sidebar .brand-lockup small { color: #948571; }
+body.admin-app .sidebar-business {
+  margin-top: 22px;
+  padding: 11px 12px;
+  border: 1px solid rgba(216, 182, 110, .12);
+  background: rgba(216, 182, 110, .045);
+  color: #e7dcc9;
+}
+body.admin-app .sidebar-role {
+  margin: 7px 12px 0;
+  color: #887a69;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+body.admin-app .nav { gap: 5px; margin-top: 24px; }
+body.admin-app .nav-button {
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  color: #a99c89;
+  font-weight: 650;
+  transition: color .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+body.admin-app .nav-button:hover {
+  color: #efe5d4;
+  border-color: rgba(216, 182, 110, .1);
+  background: rgba(216, 182, 110, .045);
+}
+body.admin-app .nav-button.active {
+  color: #f6e5bd;
+  border-color: rgba(233, 195, 112, .34);
+  background: linear-gradient(90deg, rgba(190, 131, 47, .22), rgba(216, 182, 110, .055));
+  box-shadow: inset 3px 0 0 #d7ad5a, 0 10px 24px rgba(0,0,0,.12);
+}
+body.admin-app .demo-badge {
+  border-color: rgba(216, 182, 110, .13);
+  background: rgba(255,255,255,.018);
+  color: #9c8f7d;
+}
+body.admin-app .live-badge { color: #91c7a4; }
+body.admin-app .live-badge span { color: #807566; }
+
+body.admin-app .admin-content {
+  position: relative;
+  z-index: 0;
+  padding: 28px clamp(18px, 3vw, 44px) 52px;
+}
+body.admin-app .admin-content::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  top: -360px;
+  right: -280px;
+  width: 720px;
+  height: 720px;
+  border-radius: 50%;
+  border: 1px solid rgba(238, 199, 114, .075);
+  box-shadow: 0 0 120px rgba(172, 112, 30, .035);
+  pointer-events: none;
+}
+body.admin-app .topbar {
+  margin-bottom: 25px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(216, 182, 110, .105);
+}
+body.admin-app .topbar h1 {
+  color: #f4eadb;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -.02em;
+}
+body.admin-app .topbar p { color: #8f8373; }
+body.admin-app .topbar .eyebrow { color: #caa860; }
+body.admin-app .icon-button {
+  border-color: rgba(216, 182, 110, .17);
+  background: #15110d;
+  color: #d7b66f;
+}
+
+/* Cards and surfaces */
+body.admin-app .stat-card,
+body.admin-app .panel,
+body.admin-app .employee-admin-card,
+body.admin-app .service-admin-row,
+body.admin-app .segment-card,
+body.admin-app .table-wrap,
+body.admin-app .calendar-board,
+body.admin-app .dashboard-mini-stats,
+body.admin-app .month-calendar,
+body.admin-app .owner-mobile-section {
+  border-color: rgba(216, 182, 110, .145);
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.026), rgba(255,255,255,.009)),
+    #14100c;
+  box-shadow: 0 12px 34px rgba(0,0,0,.12);
+}
+body.admin-app .stat-card {
+  position: relative;
+  overflow: hidden;
+  padding: 19px;
+  border-radius: 17px;
+}
+body.admin-app .stat-card::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(242, 205, 128, .44), transparent);
+  opacity: .48;
+}
+body.admin-app .stat-card span { color: #a09483; }
+body.admin-app .stat-card strong { color: #f5ead8; font-weight: 650; }
+body.admin-app .stat-card small { color: #7f7569; }
+body.admin-app .panel { border-radius: 17px; }
+body.admin-app .panel-header {
+  border-color: rgba(216, 182, 110, .105);
+  background: linear-gradient(180deg, rgba(216, 182, 110, .025), transparent);
+}
+body.admin-app .panel-header h2 { color: #e9dfd0; font-weight: 650; }
+body.admin-app .metric-row { color: #d8cdbc; }
+body.admin-app .metric-row .bar { background: rgba(255,255,255,.05); }
+body.admin-app .metric-row .bar i {
+  background: linear-gradient(90deg, #a77734, #e0bd75);
+  box-shadow: 0 0 14px rgba(214, 166, 79, .18);
+}
+body.admin-app .muted-small { color: #897e70; }
+body.admin-app .dashboard-mini-stats { border-radius: 14px; }
+body.admin-app .dashboard-mini-stats span { color: #8f8374; }
+body.admin-app .dashboard-mini-stats strong { color: #e8dcc9; }
+
+body.admin-app .reactivation-dashboard-card {
+  border-color: rgba(216, 182, 110, .18);
+  background:
+    radial-gradient(circle at 90% 10%, rgba(224, 175, 75, .1), transparent 18rem),
+    linear-gradient(135deg, #18120d 0%, #120e0a 100%);
+  box-shadow: 0 18px 44px rgba(0,0,0,.18);
+}
+body.admin-app .reactivation-dashboard-card:hover {
+  border-color: rgba(230, 194, 119, .4);
+  box-shadow: 0 20px 50px rgba(0,0,0,.2), 0 0 28px rgba(210, 150, 51, .05);
+}
+body.admin-app .reactivation-dashboard-total strong { color: #d9b66d; }
+body.admin-app .reactivation-dashboard-buckets span {
+  border-color: rgba(216, 182, 110, .12);
+  background: rgba(255,255,255,.018);
+  color: #8d8273;
+}
+body.admin-app .reactivation-dashboard-buckets strong { color: #e5d8c5; }
+
+/* Tables */
+body.admin-app table { color: #d7cdbd; }
+body.admin-app th,
+body.admin-app td { border-color: rgba(216, 182, 110, .085); }
+body.admin-app th { color: #8e8373; }
+body.admin-app tbody tr { transition: background .16s ease; }
+body.admin-app tbody tr:hover { background: rgba(216, 182, 110, .025); }
+body.admin-app .table-link,
+body.admin-app .client-link-button { color: #e2d6c4; }
+body.admin-app .table-link:hover,
+body.admin-app .client-link-button:hover { color: #e4bd71; }
+
+/* Calendar */
+body.admin-app .calendar-head { border-color: rgba(216, 182, 110, .12); background: #16110d; }
+body.admin-app .calendar-head > div,
+body.admin-app .calendar-row > div { border-color: rgba(216, 182, 110, .08); }
+body.admin-app .calendar-row > div { background: rgba(255,255,255,.008); }
+body.admin-app .calendar-time { background: #100d0a; color: #877c6e; }
+body.admin-app .month-calendar-toolbar { border-color: rgba(216, 182, 110, .1); }
+body.admin-app .calendar-history-toggle.active {
+  border-color: rgba(219, 182, 109, .32);
+  background: rgba(216, 182, 110, .1);
+  color: #e2bd72;
+}
+body.admin-app .cancelled-appointments-table tbody tr { background: rgba(110, 47, 47, .04); }
+body.admin-app .cancelled-appointments-table tbody tr:hover { background: rgba(110, 47, 47, .07); }
+body.admin-app .cancelled-appointments-table td:first-child strong { color: #d38b8b; }
+
+/* Specialty cards */
+body.admin-app .client-detail,
+body.admin-app .time-off-item,
+body.admin-app .campaign-recipient-summary,
+body.admin-app .checkout-calculation,
+body.admin-app .future-completion-warning {
+  border-color: rgba(216, 182, 110, .12);
+  background: rgba(216, 182, 110, .045);
+}
+body.admin-app .loyalty-enabled-row,
+body.admin-app .loyalty-rule-preview,
+body.admin-app .client-loyalty-strip > div,
+body.admin-app .loyalty-checkout-card,
+body.admin-app .plan-checkout-card {
+  border-color: rgba(216, 182, 110, .17);
+  background: rgba(216, 182, 110, .05);
+}
+body.admin-app .loyalty-how-list strong {
+  background: linear-gradient(145deg, #b07b32, #e0bd73);
+  color: #160f07;
+}
+body.admin-app .loyalty-progress-track { background: rgba(255,255,255,.06); }
+body.admin-app .loyalty-progress-track i { background: linear-gradient(90deg, #a87735, #e2bd71); }
+body.admin-app #payment-amount[readonly] { background: rgba(255,255,255,.025); }
+body.admin-app .finance-discount { color: #d8a765; }
+
+/* Modals */
+body.admin-app .modal-backdrop,
+body.owner-mobile-app .modal-backdrop { background: rgba(3, 2, 1, .72); }
+body.admin-app .modal,
+body.owner-mobile-app .modal {
+  border: 1px solid rgba(216, 182, 110, .18);
+  background: #15110d;
+  color: var(--text);
+  box-shadow: 0 30px 90px rgba(0,0,0,.56), 0 0 60px rgba(190, 128, 42, .045);
+}
+body.admin-app .modal-header,
+body.admin-app .modal-actions,
+body.owner-mobile-app .modal-header,
+body.owner-mobile-app .modal-actions {
+  border-color: rgba(216, 182, 110, .12);
+  background: rgba(21, 17, 13, .94);
+}
+body.admin-app .toast,
+body.owner-mobile-app .toast {
+  border: 1px solid rgba(216, 182, 110, .18);
+  background: #17110c;
+  color: #f0e6d6;
+}
+
+/* ---------- SOL login ---------- */
+body.admin-app .auth-screen,
+body.owner-mobile-app .owner-mobile-auth {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 76% 19%, rgba(248, 205, 111, .17) 0, rgba(179, 111, 25, .07) 16%, transparent 34%),
+    radial-gradient(circle at 15% 92%, rgba(147, 89, 28, .11), transparent 31%),
+    linear-gradient(135deg, #080604, #110c07 56%, #070503);
+}
+body.admin-app .auth-screen::before,
+body.owner-mobile-app .owner-mobile-auth::before {
+  content: "";
+  position: absolute;
+  width: min(78vw, 820px);
+  aspect-ratio: 1;
+  right: min(-22vw, -180px);
+  top: min(-24vw, -200px);
+  border-radius: 50%;
+  border: 1px solid rgba(235, 195, 110, .16);
+  box-shadow: 0 0 80px rgba(209, 146, 48, .08), inset 0 0 80px rgba(209, 146, 48, .025);
+  pointer-events: none;
+}
+body.admin-app .auth-screen::after,
+body.owner-mobile-app .owner-mobile-auth::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  right: 15%;
+  top: 12%;
+  border-radius: 50%;
+  background: #ffe6a4;
+  box-shadow: 0 0 18px #ffd074, 0 0 54px rgba(224, 156, 51, .65), 0 0 110px rgba(224, 156, 51, .36);
+  pointer-events: none;
+}
+body.admin-app .auth-card,
+body.owner-mobile-app .owner-mobile-auth-card {
+  position: relative;
+  z-index: 1;
+  width: min(470px, 100%);
+  padding: 34px;
+  border: 1px solid rgba(223, 188, 111, .23);
+  border-radius: 26px;
+  background: linear-gradient(145deg, rgba(26, 20, 14, .94), rgba(13, 10, 7, .92));
+  box-shadow: 0 35px 100px rgba(0,0,0,.52), 0 0 55px rgba(192, 129, 37, .06);
+  backdrop-filter: blur(18px);
+}
+body.admin-app .auth-brand,
+body.owner-mobile-app .owner-mobile-auth-card .brand-lockup { margin-bottom: 30px; }
+body.admin-app .auth-card .brand-mark,
+body.owner-mobile-app .owner-mobile-auth-card .brand-mark { width: 68px; height: 68px; }
+body.admin-app .auth-card .brand-lockup strong,
+body.owner-mobile-app .owner-mobile-auth-card .brand-lockup strong { font-size: 1.45rem; }
+body.admin-app .auth-card h1,
+body.owner-mobile-app .owner-mobile-auth-card h1 {
+  color: #f5e9d6;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -.025em;
+}
+body.admin-app .auth-copy,
+body.owner-mobile-app .owner-mobile-auth-card > p:not(.eyebrow) { color: #928674; }
+body.admin-app .auth-message,
+body.owner-mobile-app .owner-mobile-message { color: #e39595; }
+
+/* ---------- Owner mobile ---------- */
+body.owner-mobile-app .owner-mobile-header {
+  border-color: rgba(216, 182, 110, .11);
+  background: rgba(11, 9, 7, .9);
+}
+body.owner-mobile-app .owner-mobile-header .brand-lockup strong {
+  font-family: inherit;
+  font-size: .93rem;
+  font-weight: 750;
+  letter-spacing: 0;
+  color: #ede1ce;
+}
+body.owner-mobile-app .owner-mobile-header .brand-lockup small { color: #827665; }
+body.owner-mobile-app .owner-mobile-avatar {
+  border-color: rgba(216, 182, 110, .18);
+  background: #15110d;
+  color: #d8b66e;
+}
+body.owner-mobile-app .owner-mobile-hero h1 {
+  color: #f1e6d5;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+}
+body.owner-mobile-app .owner-live-dot {
+  border: 1px solid rgba(90, 177, 124, .18);
+  background: rgba(72, 142, 99, .13);
+  color: #8dc9a4;
+}
+body.owner-mobile-app .owner-money-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(229, 191, 108, .25);
+  background:
+    radial-gradient(circle at 87% 12%, rgba(255, 218, 133, .2), transparent 25%),
+    linear-gradient(135deg, #21170d 0%, #120e0a 52%, #26190b 100%);
+  color: #f5ead7;
+  box-shadow: 0 24px 56px rgba(0,0,0,.32), 0 0 30px rgba(193, 129, 38, .05);
+}
+body.owner-mobile-app .owner-money-card::after {
+  content: "";
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  right: -75px;
+  top: -105px;
+  border-radius: 50%;
+  border: 1px solid rgba(235, 195, 110, .18);
+}
+body.owner-mobile-app .owner-money-card > span { color: #ac9c85; opacity: 1; }
+body.owner-mobile-app .owner-money-meta { border-color: rgba(233, 199, 123, .14); color: #aa9b84; }
+body.owner-mobile-app .owner-kpi-grid article,
+body.owner-mobile-app .owner-alert-grid article,
+body.owner-mobile-app .owner-mobile-section,
+body.owner-mobile-app .owner-employee-table-wrap {
+  border-color: rgba(216, 182, 110, .135);
+  background: #14100c;
+  box-shadow: 0 12px 30px rgba(0,0,0,.12);
+}
+body.owner-mobile-app .owner-mobile-section { border-radius: 20px; }
+body.owner-mobile-app .owner-text-link,
+body.owner-mobile-app .owner-appointment-time { color: #d8b66e; }
+body.owner-mobile-app .owner-appointment-row,
+body.owner-mobile-app .owner-employee-row,
+body.owner-mobile-app .owner-finance-list > div { border-color: rgba(216, 182, 110, .085); }
+body.owner-mobile-app .owner-status {
+  border: 1px solid rgba(216, 182, 110, .11);
+  background: rgba(255,255,255,.035);
+  color: #9d917f;
+}
+body.owner-mobile-app .owner-status.confirmed,
+body.owner-mobile-app .owner-count-pill {
+  border: 1px solid rgba(216, 182, 110, .16);
+  background: rgba(216, 182, 110, .1);
+  color: #dfc27e;
+}
+body.owner-mobile-app .owner-count-pill.completed {
+  background: rgba(72, 142, 99, .13);
+  color: #89cba2;
+}
+body.owner-mobile-app .owner-employee-table th {
+  background: rgba(216, 182, 110, .04);
+  color: #8f8374;
+}
+body.owner-mobile-app .owner-employee-table th,
+body.owner-mobile-app .owner-employee-table td { border-color: rgba(216, 182, 110, .085); }
+body.owner-mobile-app .owner-mobile-nav {
+  border-color: rgba(216, 182, 110, .13);
+  background: rgba(10, 8, 6, .94);
+}
+body.owner-mobile-app .owner-mobile-nav button,
+body.owner-mobile-app .owner-mobile-nav a { color: #7f7465; }
+body.owner-mobile-app .owner-mobile-nav .active { color: #ddbc73; }
+
+/* Responsive polish */
+@media (max-width: 760px) {
+  body.admin-app .admin-content { padding: 18px 14px 40px; }
+  body.admin-app .sidebar { width: 276px; }
+  body.admin-app .topbar {
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+  }
+  body.admin-app .topbar-actions { gap: 6px; }
+  body.admin-app .ghost-button,
+  body.admin-app .secondary-button { padding: 10px 12px; }
+  body.admin-app .auth-card,
+  body.owner-mobile-app .owner-mobile-auth-card { padding: 27px 22px; }
+}
+
+@media (max-width: 520px) {
+  body.admin-app .auth-screen,
+  body.owner-mobile-app .owner-mobile-auth { padding: 16px; }
+  body.admin-app .auth-card .brand-mark,
+  body.owner-mobile-app .owner-mobile-auth-card .brand-mark { width: 58px; height: 58px; }
+}
+
+/* ---------- Deep coverage for legacy light-only components ---------- */
+body.admin-app .service-check-row,
+body.admin-app .reactivation-segment,
+body.admin-app .operator-welcome,
+body.admin-app .permission-summary > div,
+body.admin-app .access-info-card,
+body.admin-app .appointment-contact-strip,
+body.admin-app .appointment-summary-grid > div,
+body.admin-app .client-summary-strip > div,
+body.admin-app .period-switch {
+  border-color: rgba(216, 182, 110, .13);
+  background: #14100c;
+  color: var(--text);
+}
+
+body.admin-app .work-row,
+body.admin-app .payment-method-list > div { border-color: rgba(216, 182, 110, .085); }
+
+body.admin-app .month-weekdays {
+  border-color: rgba(216, 182, 110, .1);
+  background: #100d0a;
+}
+body.admin-app .month-day {
+  border-color: rgba(216, 182, 110, .075);
+  background: #14100c;
+  color: #ded3c2;
+}
+body.admin-app .month-day.empty { background: #0e0b08; }
+body.admin-app .month-day:not(.empty):hover { background: #1b150f; }
+body.admin-app .month-day.selected {
+  background: rgba(216, 182, 110, .075);
+  box-shadow: inset 0 0 0 1px #d0aa5c, inset 0 -32px 50px rgba(189, 127, 39, .035);
+}
+body.admin-app .month-day.today .month-day-number {
+  color: #171008;
+  background: linear-gradient(145deg, #ae7934, #e2c179);
+}
+body.admin-app .month-day small { color: #71685d; }
+
+body.admin-app .period-switch button.active {
+  color: #171008;
+  background: linear-gradient(135deg, #af7b36, #e1be76);
+}
+body.admin-app .trend-bar {
+  background: linear-gradient(180deg, #e3c079, #9f6c2c);
+  box-shadow: 0 0 14px rgba(211, 158, 69, .12);
+}
+body.admin-app .trend-bar-shell { border-color: rgba(216, 182, 110, .11); }
+
+body.admin-app .client-search input,
+body.admin-app .access-role-select {
+  border-color: rgba(216, 182, 110, .16);
+  background: rgba(255,255,255,.025);
+  color: var(--text);
+}
+body.admin-app .mini-consent {
+  border: 1px solid rgba(94, 176, 126, .15);
+  background: rgba(75, 142, 99, .12);
+  color: #8acaa2;
+}
+body.admin-app .comparison.positive { color: #83c39b; }
+body.admin-app .comparison.negative { color: #dd9090; }
+body.admin-app .danger-text,
+body.admin-app .month-cancelled-count { color: #d98e8e; }
+
+body.admin-app .reactivation-segment:hover { border-color: rgba(224, 190, 117, .34); }
+body.admin-app .reactivation-segment.active {
+  border-color: rgba(226, 190, 113, .45);
+  background: rgba(216, 182, 110, .075);
+  box-shadow: inset 0 0 0 1px rgba(216, 182, 110, .2);
+}
+
+body.admin-app .appointment-chip { box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 6px 14px rgba(0,0,0,.12); }
+body.admin-app .finance-period-heading h2,
+body.admin-app .section-toolbar h2,
+body.admin-app .operator-welcome h2,
+body.admin-app .reactivation-dashboard-copy h2 { color: #e9decc; }
+
+body.admin-app input[type="checkbox"],
+body.owner-mobile-app input[type="checkbox"] { accent-color: #d3aa5b; }
+
+/* ==========================================================
+   SOL V3.6.2 — Dashboard refinement
+   Premium Eclipse UI polish. Presentation only; no app logic.
+   ========================================================== */
+
+/* Stronger product identity in the permanent shell */
+body.admin-app .sidebar {
+  width: auto;
+  padding: 24px 18px 22px;
+  border-right-color: rgba(232, 198, 126, .16);
+  box-shadow: 18px 0 60px rgba(0, 0, 0, .16);
+}
+body.admin-app .sidebar > .brand-lockup {
+  position: relative;
+  padding: 2px 5px 19px;
+}
+body.admin-app .sidebar > .brand-lockup::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(231, 195, 119, .4), rgba(231, 195, 119, .08) 64%, transparent);
+}
+body.admin-app .sidebar .brand-mark {
+  width: 58px;
+  height: 58px;
+}
+body.admin-app .sidebar .brand-mark::before {
+  box-shadow: 0 0 22px rgba(233, 184, 84, .22), inset 0 0 12px rgba(255,255,255,.04);
+}
+body.admin-app .sidebar .brand-mark::after {
+  width: 10px;
+  height: 10px;
+  right: 5px;
+  top: 6px;
+}
+body.admin-app .sidebar .brand-lockup strong {
+  font-size: 1.18rem;
+  letter-spacing: .28em;
+}
+body.admin-app .sidebar .brand-lockup small {
+  margin-top: 7px;
+  font-size: .62rem;
+  letter-spacing: .14em;
+}
+body.admin-app .sidebar-business {
+  margin-top: 17px;
+  padding: 12px 13px;
+  border-color: rgba(224, 190, 116, .16);
+  border-radius: 13px;
+  background: linear-gradient(135deg, rgba(216,182,110,.075), rgba(216,182,110,.025));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
+}
+body.admin-app .sidebar-role {
+  display: inline-flex;
+  width: fit-content;
+  margin: 8px 12px 1px;
+  padding: 5px 9px;
+  border: 1px solid rgba(216,182,110,.12);
+  border-radius: 999px;
+  background: rgba(255,255,255,.025);
+  color: #9f907a;
+  font-size: .61rem;
+  letter-spacing: .15em;
+}
+body.admin-app .nav { margin-top: 18px; gap: 4px; }
+body.admin-app .nav-button {
+  position: relative;
+  min-height: 44px;
+  border-radius: 12px;
+  color: #aa9d8a;
+}
+body.admin-app .nav-button::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #e2bd71;
+  opacity: 0;
+  box-shadow: 0 0 10px rgba(226,189,113,.7);
+  transition: opacity .18s ease;
+}
+body.admin-app .nav-button.active::after { opacity: 1; }
+body.admin-app .nav-button.active {
+  background:
+    linear-gradient(90deg, rgba(183,124,43,.22), rgba(216,182,110,.07) 70%, rgba(216,182,110,.025));
+  box-shadow: inset 3px 0 0 #dfb767, inset 0 1px 0 rgba(255,255,255,.025), 0 12px 28px rgba(0,0,0,.13);
+}
+
+/* Header: quieter, more premium, with a solar horizon detail */
+body.admin-app .admin-content { padding-top: 25px; }
+body.admin-app .topbar {
+  position: relative;
+  min-height: 112px;
+  margin-bottom: 22px;
+  padding: 3px 0 21px;
+  border-bottom: 0;
+}
+body.admin-app .topbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(225,188,111,.34), rgba(225,188,111,.1) 45%, rgba(225,188,111,.02) 82%, transparent);
+}
+body.admin-app .topbar::before {
+  content: "";
+  position: absolute;
+  right: 16%;
+  bottom: -1px;
+  width: 86px;
+  height: 1px;
+  background: #efcf88;
+  box-shadow: 0 0 16px rgba(230,178,77,.46);
+  opacity: .58;
+}
+body.admin-app .topbar-title { align-items: center; }
+body.admin-app .topbar .eyebrow {
+  margin-bottom: 6px;
+  color: #d7b568;
+  font-size: .67rem;
+  font-weight: 850;
+  letter-spacing: .18em;
+}
+body.admin-app .topbar h1 {
+  font-size: clamp(2rem, 3vw, 2.72rem);
+  line-height: 1.02;
+  letter-spacing: -.035em;
+}
+body.admin-app .topbar p:not(.eyebrow) {
+  margin-top: 9px;
+  color: #9b8f7d;
+  font-size: .91rem;
+}
+body.admin-app .topbar-actions {
+  align-self: flex-start;
+  gap: 8px;
+  padding-top: 2px;
+}
+body.admin-app .topbar-actions .secondary-button,
+body.admin-app .topbar-actions .ghost-button {
+  min-height: 45px;
+  border-radius: 13px;
+  padding-inline: 15px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
+}
+body.admin-app .topbar-actions .secondary-button {
+  border-color: rgba(218,183,108,.18);
+  background: linear-gradient(180deg, rgba(216,182,110,.09), rgba(216,182,110,.045));
+}
+
+/* Dashboard composition */
+body.admin-app #page-dashboard {
+  position: relative;
+}
+body.admin-app #page-dashboard::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -135px;
+  right: -170px;
+  width: 430px;
+  height: 430px;
+  border-radius: 50%;
+  border: 1px solid rgba(230,193,116,.045);
+  box-shadow: 0 0 90px rgba(188,123,33,.025);
+  pointer-events: none;
+}
+body.admin-app #page-dashboard .dashboard-revenue-grid {
+  gap: 13px;
+}
+body.admin-app #page-dashboard .dashboard-revenue-grid .stat-card {
+  min-height: 132px;
+  padding: 21px 20px 18px;
+  border-color: rgba(224,189,116,.16);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 92% 4%, rgba(237,198,116,.055), transparent 44%),
+    linear-gradient(145deg, rgba(255,255,255,.028), rgba(255,255,255,.006)),
+    #14100c;
+  box-shadow: 0 16px 38px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.02);
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  body.admin-app #page-dashboard .dashboard-revenue-grid .stat-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(229,193,116,.28);
+    box-shadow: 0 20px 44px rgba(0,0,0,.2), 0 0 28px rgba(201,141,47,.035);
+  }
+}
+body.admin-app #page-dashboard .dashboard-revenue-grid .stat-card::before {
+  left: 20px;
+  right: 20px;
+  background: linear-gradient(90deg, #b77c35, rgba(238,204,134,.58), transparent 72%);
+  opacity: .62;
+}
+body.admin-app #page-dashboard .dashboard-revenue-grid .stat-card::after {
+  content: "";
+  position: absolute;
+  right: -47px;
+  top: -73px;
+  width: 128px;
+  height: 128px;
+  border: 1px solid rgba(229,192,113,.07);
+  border-radius: 50%;
+  pointer-events: none;
+}
+body.admin-app #page-dashboard .dashboard-revenue-grid .stat-card:nth-child(4)::after {
+  border-color: rgba(235,198,119,.13);
+  box-shadow: 0 0 28px rgba(213,152,55,.035);
+}
+body.admin-app #page-dashboard .dashboard-revenue-grid .stat-card > span {
+  display: block;
+  color: #9f927f;
+  font-size: .76rem;
+  font-weight: 650;
+  letter-spacing: .01em;
+}
+body.admin-app #page-dashboard .dashboard-revenue-grid .stat-card > strong {
+  margin-top: 13px;
+  color: #f4ead8;
+  font-size: clamp(1.62rem, 2.1vw, 2rem);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -.045em;
+}
+body.admin-app #page-dashboard .dashboard-revenue-grid .stat-card > small {
+  margin-top: 13px;
+  color: #756b5d;
+  font-size: .69rem;
+}
+body.admin-app #page-dashboard .dashboard-revenue-grid .stat-card:nth-child(1) > strong,
+body.admin-app #page-dashboard .dashboard-revenue-grid .stat-card:nth-child(4) > strong {
+  text-shadow: 0 0 26px rgba(216,169,78,.08);
+}
+
+/* KPI strip */
+body.admin-app #page-dashboard .dashboard-mini-stats {
+  position: relative;
+  gap: 0;
+  min-height: 68px;
+  margin: 13px 0 15px;
+  padding: 10px 12px;
+  border-color: rgba(222,188,116,.14);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255,255,255,.022), rgba(255,255,255,.008)), #120f0b;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.018), 0 11px 30px rgba(0,0,0,.11);
+}
+body.admin-app #page-dashboard .dashboard-mini-stats > span {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  min-height: 34px;
+  padding: 8px 18px;
+  color: #8d8171;
+  font-size: .76rem;
+  white-space: nowrap;
+}
+body.admin-app #page-dashboard .dashboard-mini-stats > span:first-child { padding-left: 4px; }
+body.admin-app #page-dashboard .dashboard-mini-stats > span:not(:first-child)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: rgba(216,182,110,.1);
+}
+body.admin-app #page-dashboard .dashboard-mini-stats > span strong {
+  color: #eee2cf;
+  font-size: 1rem;
+  font-weight: 800;
+}
+body.admin-app #page-dashboard .dashboard-mini-stats .ghost-button {
+  margin-left: 8px;
+  min-height: 42px;
+  border-radius: 12px;
+}
+body.admin-app #page-dashboard .dashboard-mini-stats .ghost-button:first-of-type { margin-left: auto; }
+
+/* Reactivation card becomes the signature SOL feature card */
+body.admin-app #page-dashboard .reactivation-dashboard-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 138px;
+  margin: 15px 0;
+  padding: 22px 20px;
+  border-color: rgba(226,190,113,.21);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 86% 2%, rgba(235,190,99,.13), transparent 25%),
+    linear-gradient(118deg, #18120d 0%, #120e0a 56%, #171109 100%);
+  box-shadow: 0 18px 48px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.018);
+}
+body.admin-app #page-dashboard .reactivation-dashboard-card::before {
+  content: "";
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  right: -86px;
+  top: -124px;
+  border: 1px solid rgba(240,203,127,.13);
+  border-radius: 50%;
+  box-shadow: 0 0 36px rgba(209,147,46,.035);
+  pointer-events: none;
+}
+body.admin-app #page-dashboard .reactivation-dashboard-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 20px;
+  width: 124px;
+  height: 1px;
+  background: linear-gradient(90deg, #d9ad59, transparent);
+  opacity: .7;
+}
+body.admin-app #page-dashboard .reactivation-dashboard-copy .eyebrow {
+  margin-bottom: 7px;
+  font-size: .64rem;
+  letter-spacing: .17em;
+}
+body.admin-app #page-dashboard .reactivation-dashboard-copy h2 {
+  margin: 0 0 8px;
+  color: #f0e4d1;
+  font-size: 1.28rem;
+  letter-spacing: -.02em;
+}
+body.admin-app #page-dashboard .reactivation-dashboard-copy p:last-child {
+  max-width: 640px;
+  color: #948774;
+  font-size: .78rem;
+}
+body.admin-app #page-dashboard .reactivation-dashboard-total {
+  padding-inline: 6px;
+}
+body.admin-app #page-dashboard .reactivation-dashboard-total strong {
+  color: #e1bd70;
+  font-size: 2.55rem;
+  font-weight: 650;
+  text-shadow: 0 0 22px rgba(218,168,75,.09);
+}
+body.admin-app #page-dashboard .reactivation-dashboard-buckets { gap: 7px; }
+body.admin-app #page-dashboard .reactivation-dashboard-buckets span {
+  min-width: 92px;
+  padding: 12px 10px 10px;
+  border-color: rgba(221,186,112,.12);
+  border-radius: 13px;
+  background: rgba(255,255,255,.018);
+}
+body.admin-app #page-dashboard .reactivation-dashboard-buckets strong {
+  color: #ebdfcd;
+  font-size: 1.02rem;
+}
+body.admin-app #page-dashboard .reactivation-dashboard-card > .primary-button {
+  min-height: 46px;
+  padding-inline: 18px;
+  border-radius: 13px;
+}
+
+/* Main dashboard panels */
+body.admin-app #page-dashboard .content-grid {
+  gap: 14px;
+  margin-top: 14px;
+  grid-template-columns: 1.38fr .92fr;
+}
+body.admin-app #page-dashboard .panel {
+  border-color: rgba(219,185,113,.14);
+  border-radius: 18px;
+  background: linear-gradient(150deg, rgba(255,255,255,.022), rgba(255,255,255,.006)), #13100c;
+  box-shadow: 0 16px 38px rgba(0,0,0,.14), inset 0 1px 0 rgba(255,255,255,.015);
+}
+body.admin-app #page-dashboard .panel-header {
+  min-height: 63px;
+  padding: 16px 17px;
+  border-color: rgba(216,182,110,.095);
+  background: linear-gradient(180deg, rgba(216,182,110,.025), transparent);
+}
+body.admin-app #page-dashboard .panel-header h2 {
+  color: #eee3d2;
+  font-size: 1rem;
+  letter-spacing: -.01em;
+}
+body.admin-app #page-dashboard .panel-header .ghost-button {
+  min-height: 40px;
+  padding-inline: 14px;
+  border-radius: 11px;
+}
+body.admin-app #page-dashboard .panel-body { padding: 9px 17px 15px; }
+body.admin-app #page-dashboard .metric-list { gap: 0; }
+body.admin-app #page-dashboard .metric-row {
+  min-height: 58px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(216,182,110,.075);
+  transition: background .16s ease, padding .16s ease;
+}
+body.admin-app #page-dashboard .metric-row:last-child { border-bottom: 0; }
+@media (hover:hover) and (pointer:fine) {
+  body.admin-app #page-dashboard .panel:first-child .metric-row:hover {
+    margin-inline: -8px;
+    padding-inline: 8px;
+    border-radius: 10px;
+    background: rgba(216,182,110,.025);
+  }
+}
+body.admin-app #page-dashboard .metric-row strong { color: #e9decc; }
+body.admin-app #page-dashboard .muted-small {
+  margin-top: 4px;
+  color: #817667;
+  font-size: .74rem;
+}
+body.admin-app #page-dashboard .pill.success {
+  padding: 6px 9px;
+  border-color: rgba(101,190,136,.18);
+  background: rgba(69,139,96,.12);
+  color: #8bd0a4;
+  font-size: .66rem;
+  font-weight: 800;
+}
+body.admin-app #page-dashboard .panel:last-child .metric-row {
+  min-height: 65px;
+  align-items: end;
+}
+body.admin-app #page-dashboard .panel:last-child .metric-row > span {
+  color: #d8cdbd;
+  font-size: .82rem;
+}
+body.admin-app #page-dashboard .panel:last-child .metric-row > strong {
+  font-size: .82rem;
+}
+body.admin-app #page-dashboard .metric-row .bar {
+  height: 6px;
+  margin-top: 2px;
+  background: rgba(255,255,255,.04);
+}
+body.admin-app #page-dashboard .metric-row .bar i {
+  background: linear-gradient(90deg, #8e6028 0%, #d5a954 58%, #e7c77f 100%);
+  box-shadow: 0 0 13px rgba(210,159,69,.12);
+}
+
+/* Dashboard-specific responsive behaviour */
+@media (max-width: 1180px) {
+  body.admin-app #page-dashboard .dashboard-mini-stats > span { padding-inline: 12px; }
+  body.admin-app #page-dashboard .dashboard-mini-stats .ghost-button { margin-left: 6px; }
+}
+@media (max-width: 1050px) {
+  body.admin-app .topbar { min-height: auto; align-items: flex-start; }
+  body.admin-app .topbar-actions { flex-wrap: wrap; justify-content: flex-end; }
+  body.admin-app #page-dashboard .content-grid { grid-template-columns: 1fr; }
+  body.admin-app #page-dashboard .dashboard-mini-stats { gap: 2px; }
+  body.admin-app #page-dashboard .dashboard-mini-stats .ghost-button:first-of-type { margin-left: 0; }
+}
+@media (max-width: 760px) {
+  body.admin-app .topbar { padding-top: 0; }
+  body.admin-app .topbar h1 { font-size: 2rem; }
+  body.admin-app #page-dashboard .dashboard-revenue-grid .stat-card { min-height: 118px; }
+  body.admin-app #page-dashboard .dashboard-mini-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    padding: 8px;
+  }
+  body.admin-app #page-dashboard .dashboard-mini-stats > span,
+  body.admin-app #page-dashboard .dashboard-mini-stats > span:first-child {
+    min-width: 0;
+    padding: 10px 9px;
+    white-space: normal;
+  }
+  body.admin-app #page-dashboard .dashboard-mini-stats > span::before { display: none; }
+  body.admin-app #page-dashboard .dashboard-mini-stats .ghost-button,
+  body.admin-app #page-dashboard .dashboard-mini-stats .ghost-button:first-of-type {
+    width: 100%;
+    margin: 5px 0 0;
+  }
+  body.admin-app #page-dashboard .reactivation-dashboard-card { padding: 20px 17px; }
+  body.admin-app #page-dashboard .reactivation-dashboard-buckets { grid-template-columns: repeat(3, 1fr); }
+  body.admin-app #page-dashboard .reactivation-dashboard-buckets span { min-width: 0; }
+  body.admin-app #page-dashboard .content-grid { gap: 12px; }
+}
+@media (max-width: 420px) {
+  body.admin-app #page-dashboard .dashboard-mini-stats { grid-template-columns: 1fr; }
+  body.admin-app #page-dashboard .reactivation-dashboard-buckets { grid-template-columns: 1fr; }
+}
+
+
+/* V3.6.5 — Access helper spacing */
+body.admin-app #page-access .access-create-help {
+  margin: 12px 0 0;
+}
+
+
+/* SOL V3.6.5 — employee photo management */
+.employee-avatar-photo,
+.employee-photo-avatar {
+  overflow: hidden;
+  background: #17110c;
+  border: 1px solid rgba(232,202,136,.25);
+  color: var(--text);
+}
+.employee-avatar-photo img,
+.employee-photo-avatar img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.employee-photo-field {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 0 0 18px;
+  padding: 16px;
+  border: 1px solid rgba(216,182,110,.14);
+  border-radius: 16px;
+  background: rgba(216,182,110,.035);
+}
+.employee-photo-preview { flex: 0 0 auto; }
+.employee-photo-avatar {
+  width: 78px;
+  height: 78px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 1.15rem;
+  font-weight: 850;
+}
+.employee-photo-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; min-width: 0; }
+.employee-photo-controls .form-help { flex-basis: 100%; margin: 2px 0 0; }
+.employee-photo-upload { display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+@media (max-width: 620px) {
+  .employee-photo-field { align-items: flex-start; }
+  .employee-photo-avatar { width: 68px; height: 68px; }
+  .employee-photo-controls { display: grid; flex: 1; }
+}
+
+
+/* ==========================================================
+   SOL V3.6.9 — Employee payout ledger
+   ========================================================== */
+body.admin-app .employee-payout-panel {
+  margin: 18px 0;
+  overflow: hidden;
+  border-color: rgba(230, 194, 119, .28);
+  background:
+    radial-gradient(circle at 92% 0%, rgba(224, 175, 75, .12), transparent 24rem),
+    linear-gradient(145deg, rgba(255,255,255,.03), rgba(255,255,255,.008)),
+    #15100c;
+  box-shadow: 0 20px 48px rgba(0,0,0,.18), 0 0 34px rgba(210,150,51,.045);
+}
+body.admin-app .employee-payout-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: flex-end;
+  padding: 22px 24px 18px;
+  border-bottom: 1px solid rgba(216,182,110,.11);
+}
+body.admin-app .employee-payout-heading .eyebrow { margin: 0 0 6px; color: #d8b66e; }
+body.admin-app .employee-payout-heading h2 { margin: 0 0 7px; color: #f1e5d2; font-size: 1.35rem; }
+body.admin-app .employee-payout-heading p:last-child { margin: 0; max-width: 720px; color: #958979; line-height: 1.55; }
+body.admin-app .employee-payout-total { flex: 0 0 auto; min-width: 210px; padding: 14px 16px; border: 1px solid rgba(231,195,119,.22); border-radius: 14px; background: rgba(216,182,110,.055); text-align: right; }
+body.admin-app .employee-payout-total small { display: block; margin-bottom: 5px; color: #927e5a; font-size: .68rem; font-weight: 800; letter-spacing: .1em; }
+body.admin-app .employee-payout-total strong { color: #eccb84; font-size: 1.55rem; }
+body.admin-app .employee-payout-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; padding: 18px; }
+body.admin-app .employee-payout-card { padding: 17px; border: 1px solid rgba(216,182,110,.12); border-radius: 15px; background: rgba(8,7,6,.35); }
+body.admin-app .employee-payout-card.has-balance { border-color: rgba(230,194,119,.25); background: linear-gradient(145deg, rgba(216,182,110,.055), rgba(255,255,255,.012)); }
+body.admin-app .employee-payout-person { display: flex; align-items: center; gap: 11px; margin-bottom: 15px; }
+body.admin-app .employee-payout-person > div { min-width: 0; }
+body.admin-app .employee-payout-person strong { display: block; color: #eee2d0; font-size: 1rem; }
+body.admin-app .employee-payout-person small { display: block; margin-top: 3px; color: #82786c; }
+body.admin-app .employee-payout-avatar { display: grid; place-items: center; width: 42px; height: 42px; flex: 0 0 42px; overflow: hidden; border-radius: 50%; color: #fff; font-size: .78rem; font-weight: 800; }
+body.admin-app .employee-payout-avatar img { width: 100%; height: 100%; object-fit: cover; }
+body.admin-app .employee-payout-values { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+body.admin-app .employee-payout-values > div { padding: 10px 11px; border: 1px solid rgba(216,182,110,.09); border-radius: 11px; background: rgba(255,255,255,.012); }
+body.admin-app .employee-payout-values span { display: block; margin-bottom: 5px; color: #81776a; font-size: .7rem; }
+body.admin-app .employee-payout-values strong { display: block; color: #ded2c0; font-size: .9rem; }
+body.admin-app .employee-payout-values .employee-payout-balance { border-color: rgba(231,195,119,.25); background: rgba(216,182,110,.06); }
+body.admin-app .employee-payout-values .employee-payout-balance span { color: #aa8d57; font-weight: 700; }
+body.admin-app .employee-payout-values .employee-payout-balance strong { color: #f0ca7b; font-size: 1.05rem; }
+body.admin-app .employee-payout-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding-top: 13px; border-top: 1px solid rgba(216,182,110,.08); }
+body.admin-app .employee-payout-footer small { color: #746b60; line-height: 1.35; }
+body.admin-app .payout-paid-button { flex: 0 0 auto; min-width: 118px; }
+body.admin-app .payout-paid-button:disabled { opacity: .55; cursor: default; }
+@media (max-width: 1050px) { body.admin-app .employee-payout-grid { grid-template-columns: 1fr; } }
+@media (max-width: 720px) {
+  body.admin-app .employee-payout-heading { align-items: stretch; flex-direction: column; padding: 18px; }
+  body.admin-app .employee-payout-total { min-width: 0; text-align: left; }
+  body.admin-app .employee-payout-grid { padding: 14px; }
+  body.admin-app .employee-payout-values { grid-template-columns: 1fr; }
+  body.admin-app .employee-payout-footer { align-items: stretch; flex-direction: column; }
+  body.admin-app .payout-paid-button { width: 100%; }
+}
+
+
+/* SOL V3.6.11 — business timezone settings */
+.business-settings-panel {
+  max-width: 980px;
+}
+.business-settings-panel .settings-intro {
+  max-width: 760px;
+  margin: 8px 0 0;
+  color: var(--muted, #a89b8d);
+  line-height: 1.6;
+}
+.business-timezone-form {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(320px, 1.15fr);
+  gap: 18px;
+  align-items: end;
+}
+.settings-timezone-field {
+  margin: 0;
+}
+.timezone-preview-card {
+  min-height: 112px;
+  padding: 18px 20px;
+  border: 1px solid rgba(216,182,110,.24);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(216,182,110,.07), rgba(12,10,8,.22));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+}
+.timezone-preview-card span,
+.timezone-preview-card small {
+  color: #a99b8d;
+}
+.timezone-preview-card strong {
+  color: #f2e7d3;
+  font-size: 1.08rem;
+}
+.business-timezone-form > .primary-button {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+@media (max-width: 760px) {
+  .business-timezone-form { grid-template-columns: 1fr; }
+  .business-timezone-form > .primary-button { width: 100%; }
+}
+
+/* SOL 3.6.8 — mobile full admin navigation */
+body.admin-app .sidebar-close { display: none; }
+@media (max-width: 760px) {
+  body.admin-app .sidebar { z-index: 51; }
+  body.admin-app .sidebar-backdrop:not([hidden]) {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(0,0,0,.6);
+  }
+  body.admin-app .sidebar-close {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 14px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(216,182,110,.35);
+    border-radius: 10px;
+    background: #211a13;
+    color: #ddbc73;
+    font-size: 1.1rem;
+    cursor: pointer;
+    z-index: 2;
+  }
+  body.admin-app #owner-mobile-link:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 761px) { body.admin-app #owner-mobile-link { display: none !important; } }

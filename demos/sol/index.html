@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0b0907">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SOL">
+    <title>SOL by Digital Nest | Online Booking</title>
+    <link rel="icon" type="image/svg+xml" href="images/sol-eclipse-favicon.svg?v=3.6.14">
+    <link rel="alternate icon" href="images/sol-eclipse-favicon.ico?v=3.6.14">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="images/icon-192.png?v=3.6.14">
+    <link rel="stylesheet" href="css/shared.css?v=3.6.14">
+    <link rel="stylesheet" href="css/app.css?v=3.6.14">
+    <link rel="stylesheet" href="css/sol-customer.css?v=3.6.14">
+</head>
+<body class="customer-app">
+    <div class="customer-shell">
+        <header class="customer-header">
+            <div class="brand-lockup">
+                <span class="brand-mark" aria-hidden="true">SOL</span>
+                <span><strong>SOL</strong><small>by Digital Nest</small></span>
+            </div>
+            <div class="header-actions">
+                <button class="appointments-nav-button" id="appointments-button" type="button" aria-label="My appointments">My appointments</button>
+                <button class="round-button notification-button" id="notifications-button" type="button" aria-label="Notifications">🔔<span class="notification-badge" id="notification-badge" hidden>0</span></button>
+            </div>
+        </header>
+
+        <main class="customer-main">
+            <section class="screen" id="welcome-screen">
+                <div class="hero">
+                    <p class="eyebrow">Maison Beauty Studio</p>
+                    <h1>Your appointment, without the phone calls.</h1>
+                    <p>Choose a treatment, your preferred specialist and a convenient time.</p>
+                    <button class="primary-button" id="start-booking" type="button">Book an appointment</button>
+                </div>
+                <article class="install-app-card" id="install-app-card" hidden>
+                    <button class="install-app-dismiss" id="install-app-dismiss" type="button" aria-label="Dismiss notification">×</button>
+                    <div class="install-app-icon" aria-hidden="true">📲</div>
+                    <div class="install-app-copy">
+                        <p class="eyebrow">Quick access</p>
+                        <h3>Add the app to your home screen</h3>
+                        <p>Open bookings in one tap, just like an app.</p>
+                    </div>
+                    <button class="secondary-button install-app-button" id="install-app-button" type="button">Add to home screen</button>
+                </article>
+                <article class="quick-card" id="next-appointment-card" hidden></article>
+                <article class="quick-card loyalty-home-card" id="loyalty-home-card" hidden></article>
+                <article class="quick-card waitlist-home-card" id="waitlist-home-card" hidden></article>
+                <article class="quick-card plans-home-card" id="plans-home-card" hidden></article>
+            </section>
+
+            <section class="screen" id="service-screen" hidden>
+                <button class="back-button" data-back="welcome-screen" type="button">← Back</button>
+                <div class="screen-heading"><p class="eyebrow">Step 1</p><h1>Choose a treatment</h1><p>Browse the treatments currently available.</p></div>
+                <div class="card-list" id="services-list"></div>
+            </section>
+
+            <section class="screen" id="employee-screen" hidden>
+                <button class="back-button" data-back="service-screen" type="button">← Back</button>
+                <div class="screen-heading"><p class="eyebrow">Step 2</p><h1>Choose a specialist</h1><p>Choose a specialist or the first available appointment.</p></div>
+                <div class="selected-summary" id="employee-service-summary"></div>
+                <div class="card-list" id="employees-list"></div>
+            </section>
+
+            <section class="screen" id="time-screen" hidden>
+                <button class="back-button" data-back="employee-screen" type="button">← Back</button>
+                <div class="screen-heading"><p class="eyebrow">Step 3</p><h1>Date and time</h1><p>Available and booked slots are shown; booked slots cannot be selected.</p></div>
+                <div class="selected-summary" id="time-selection-summary"></div>
+                <div class="date-panel"><div class="field"><span>Date</span><input id="booking-date" type="date"></div></div>
+                <h2 class="time-title">Available times</h2>
+                <div class="time-slots" id="time-slots"></div>
+                <p class="booking-note" id="time-message">Choose a date.</p>
+                <article class="waitlist-cta" id="waitlist-cta" hidden>
+                    <div><span class="eyebrow">Waiting list</span><h3>No appointments available?</h3><p>Join the waiting list for your chosen date and we will let you know if a slot opens up.</p></div>
+                    <button class="secondary-button" id="join-waitlist" type="button">Join the waiting list</button>
+                </article>
+            </section>
+
+            <section class="screen" id="details-screen" hidden>
+                <button class="back-button" data-back="time-screen" type="button">← Back</button>
+                <div class="screen-heading"><p class="eyebrow">Step 4</p><h1>Your details</h1><p>Just a few details to confirm your booking.</p></div>
+                <div class="checkout-card" id="booking-summary"></div>
+                <form class="form-card" id="booking-form">
+                    <div class="field"><label for="customer-name">Full name</label><input id="customer-name" autocomplete="name" required></div>
+                    <div class="field"><label for="customer-phone">Phone</label><input id="customer-phone" type="tel" autocomplete="tel" required></div>
+                    <div class="field"><label for="customer-email">Email <small>(optional)</small></label><input id="customer-email" type="email" autocomplete="email"></div>
+                    <label class="checkbox-row"><input id="marketing-opt-in" type="checkbox" checked><span>I would like to receive reminders and offers in the app.</span></label>
+                    <button class="primary-button" type="submit">Confirm booking</button>
+                </form>
+            </section>
+
+            <section class="screen" id="confirmation-screen" hidden>
+                <div class="confirmation">
+                    <div class="confirmation-icon">✓</div>
+                    <p class="eyebrow">Booking confirmed</p>
+                    <h1>See you soon!</h1>
+                    <p>Your appointment has been added to the salon calendar.</p>
+                    <article class="quick-card" id="confirmation-details"></article>
+                    <button class="primary-button" id="confirmation-home" type="button">Back to home</button>
+                    <button class="secondary-button push-confirmation-button" id="enable-push-confirmation" type="button">🔔 Enable free reminders</button>
+                </div>
+            </section>
+
+
+            <section class="screen" id="waitlist-screen" hidden>
+                <button class="back-button" data-back="time-screen" type="button">← Back</button>
+                <div class="screen-heading"><p class="eyebrow">Waiting list</p><h1>Notify me when an appointment opens up</h1><p>Choose a suitable time range, or leave blank for any time that day.</p></div>
+                <div class="checkout-card" id="waitlist-summary"></div>
+                <form class="form-card" id="waitlist-form">
+                    <div class="waitlist-time-grid">
+                        <div class="field"><label for="waitlist-time-from">Od <small>(optional)</small></label><input id="waitlist-time-from" type="time"></div>
+                        <div class="field"><label for="waitlist-time-to">Do <small>(optional)</small></label><input id="waitlist-time-to" type="time"></div>
+                    </div>
+                    <div class="field"><label for="waitlist-name">Full name</label><input id="waitlist-name" autocomplete="name" required></div>
+                    <div class="field"><label for="waitlist-phone">Phone</label><input id="waitlist-phone" type="tel" autocomplete="tel" required></div>
+                    <div class="field"><label for="waitlist-email">Email <small>(optional)</small></label><input id="waitlist-email" type="email" autocomplete="email"></div>
+                    <div class="field"><label for="waitlist-note">Notes <small>(optional)</small></label><textarea id="waitlist-note" rows="3" placeholder="e.g. available after 16:00"></textarea></div>
+                    <label class="checkbox-row"><input id="waitlist-marketing-opt-in" type="checkbox" checked><span>I would like to receive salon news and offers. Waiting-list alerts are sent regardless of this choice.</span></label>
+                    <button class="primary-button" type="submit">Join the waiting list</button>
+                </form>
+            </section>
+
+            <section class="screen" id="waitlist-confirmation-screen" hidden>
+                <div class="confirmation">
+                    <div class="confirmation-icon waitlist-confirmation-icon">⏳</div>
+                    <p class="eyebrow">Waiting list</p>
+                    <h1>You are on the waiting list</h1>
+                    <p>We will let you know when a suitable appointment becomes available.</p>
+                    <article class="quick-card" id="waitlist-confirmation-details"></article>
+                    <button class="primary-button" id="waitlist-confirmation-home" type="button">Back to home</button>
+                    <button class="secondary-button push-confirmation-button" id="enable-push-waitlist" type="button">🔔 Enable appointment alerts</button>
+                </div>
+            </section>
+
+            <section class="screen" id="waitlist-status-screen" hidden>
+                <button class="back-button" data-back="welcome-screen" type="button">← Back</button>
+                <div class="screen-heading"><p class="eyebrow">Waiting list</p><h1>My waiting list</h1><p>Track your waiting-list requests and newly available slots here.</p></div>
+                <div id="customer-waitlist"></div>
+            </section>
+
+            <section class="screen" id="appointments-screen" hidden>
+                <button class="back-button" data-back="welcome-screen" type="button">← Back</button>
+                <div class="screen-heading"><p class="eyebrow">My profile</p><h1>My appointments</h1><p>Your booking history on this device.</p></div>
+                <div id="my-appointments"></div>
+            </section>
+
+            <section class="screen" id="loyalty-screen" hidden>
+                <button class="back-button" data-back="welcome-screen" type="button">← Back</button>
+                <div class="screen-heading"><p class="eyebrow">Loyalty programme</p><h1>My rewards</h1><p>Track your progress and the rewards you have earned at the salon.</p></div>
+                <div id="customer-loyalty"></div>
+            </section>
+
+
+            <section class="screen" id="plans-screen" hidden>
+                <button class="back-button" data-back="welcome-screen" type="button">← Back</button>
+                <div class="screen-heading"><p class="eyebrow">Packages & memberships</p><h1>My packages</h1><p>View active packages, memberships, remaining visits and expiry dates.</p></div>
+                <div id="customer-plans"></div>
+            </section>
+
+            <section class="screen" id="notifications-screen" hidden>
+                <button class="back-button" data-back="welcome-screen" type="button">← Back</button>
+                <div class="screen-heading"><p class="eyebrow">Notification Center</p><h1>Notifications</h1><p>Salon reminders and offers appear here.</p></div>
+                <div id="customer-notifications"></div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal-backdrop install-guide-backdrop" id="install-guide" hidden>
+        <section class="modal install-guide-modal" role="dialog" aria-modal="true" aria-labelledby="install-guide-title">
+            <div class="modal-header">
+                <div>
+                    <p class="eyebrow">Home screen app</p>
+                    <h2 id="install-guide-title">Add a shortcut for quick access</h2>
+                </div>
+                <button class="icon-button" id="install-guide-close" type="button" aria-label="Close">×</button>
+            </div>
+            <div class="install-guide-body" id="install-guide-body"></div>
+        </section>
+    </div>
+
+    <div class="toast" id="toast" hidden></div>
+    <script src="js/demo-session.js"></script>
+  <script>if (new URLSearchParams(location.search).get('reset') === '1') { window.SOLDemoSession.reset(); history.replaceState(null, '', location.pathname); }</script>
+  <script src="js/config.js?v=3.6.14"></script>
+    <script src="js/store.js"></script>
+    <script src="js/local-customer-api.js"></script>
+    <script src="js/customer-app.js?v=3.6.14"></script>
+    <script>
+        console.info("SOL by Digital Nest V3.6.13 – customer appointment controls + service cleanup");
+
+    </script>
+</body>
+</html>

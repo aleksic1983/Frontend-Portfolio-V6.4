@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>SOL — Demo</title>
+<style>html{background:#111318;color:#f5f0e7;font-family:system-ui,-apple-system,sans-serif}body{min-height:100dvh;display:grid;place-items:center;margin:0;padding:24px;box-sizing:border-box}.status{text-align:center;max-width:28rem}h1{letter-spacing:.12em;color:#d9be8a}p{color:#c2bcb0}a{color:#d9be8a}</style>
+</head><body><div class="status"><h1>SOL</h1><p>Starting a fresh demo session…</p><noscript>JavaScript is required for the SOL Demo.</noscript></div>
+<script src="js/demo-session.js"></script><script>
+  // Website links should point here, not directly to admin.html/index.html.
+  // ?view=admin loads management demo; default loads customer demo.
+  const target = new URLSearchParams(location.search).get('view') === 'admin' ? 'admin.html' : 'index.html';
+  try { window.SOLDemoSession.reset(); location.replace(target); }
+  catch (error) { document.querySelector('.status p').textContent = 'Unable to save local demo data. Enable browser storage and try again.'; }
+</script></body></html>

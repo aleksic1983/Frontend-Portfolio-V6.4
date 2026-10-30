@@ -1,0 +1,16 @@
+LUNA BOOKING — ENGLISH UPWORK DEMO
+
+IMPORTANT:
+- This is a safe browser-only demo.
+- It does not use a real admin email or password.
+- Appointments, statuses and blocked days are stored only in the visitor's localStorage.
+- The demo cannot modify data from any real client application.
+
+PAGES:
+- Customer booking app: /index.html
+- Demo admin: /admin.html
+- Privacy notice: /privacy.html
+
+For a clean test, clear Site Data / Local Storage for the demo domain.
+
+The customer page includes a direct “Open demo admin” button. Opening admin.html on the same domain/browser allows the customer and admin views to share the same local demo data.

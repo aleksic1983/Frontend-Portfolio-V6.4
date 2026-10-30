@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0907">
+  <title>SOL by Digital Nest | Admin</title>
+  <link rel="icon" type="image/svg+xml" href="images/sol-eclipse-favicon.svg?v=3.6.15">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/sol-eclipse-favicon-32.png?v=3.6.15">
+  <link rel="shortcut icon" href="images/sol-eclipse-favicon.ico?v=3.6.15">
+  <link rel="apple-touch-icon" href="images/admin-icon-192.png?v=3.6.15">
+  <link rel="manifest" href="admin-manifest.webmanifest">
+  <link rel="stylesheet" href="css/shared.css?v=3.6.15">
+  <link rel="stylesheet" href="css/admin.css?v=3.6.15">
+  <link rel="stylesheet" href="css/sol-theme.css?v=3.6.15">
+</head>
+<body class="admin-app">
+  <section class="auth-screen" id="auth-screen" hidden>
+    <div class="auth-card">
+      <div class="brand-lockup auth-brand"><span class="brand-mark" aria-hidden="true">SOL</span><span><strong>SOL</strong><small>by Digital Nest</small></span></div>
+      <p class="eyebrow">Secure access</p>
+      <h1>Sign in to SOL</h1>
+      <p class="auth-copy">Business management for salon owners, managers and reception staff.</p>
+      <form id="login-form" class="auth-form">
+        <label class="field"><span>Email</span><input id="login-email" type="email" autocomplete="username" required></label>
+        <label class="field"><span>Password</span><input id="login-password" type="password" autocomplete="current-password" required></label>
+        <button class="primary-button" id="login-button" type="submit">Sign in</button>
+        <p class="auth-message" id="auth-message"></p>
+      </form>
+    </div>
+  </section>
+
+  <div class="admin-layout" id="admin-layout" hidden>
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+    <aside class="sidebar" id="sidebar">
+      <button class="sidebar-close" id="sidebar-close" type="button" aria-label="Close menu">✕</button>
+      <div class="brand-lockup"><span class="brand-mark" aria-hidden="true">SOL</span><span><strong>SOL</strong><small>by Digital Nest</small></span></div>
+      <div class="sidebar-business" id="sidebar-business">Salon</div><div class="sidebar-role" id="sidebar-role">Owner</div>
+      <nav class="nav" id="admin-nav">
+        <button class="nav-button active" data-page="dashboard" type="button">▦ Dashboard</button>
+        <button class="nav-button" data-page="calendar" type="button">▣ Calendar</button>
+        <button class="nav-button" data-page="employees" type="button">◉ Staff</button>
+        <button class="nav-button" data-page="services" type="button">◆ Treatments</button>
+        <button class="nav-button" data-page="clients" type="button">◎ Clients</button>
+        <button class="nav-button" data-page="waitlist" type="button">⏳ Waiting list</button>
+        <button class="nav-button" data-page="loyalty" type="button">★ Loyalty</button>
+        <button class="nav-button" data-page="plans" type="button">◫ Packages & memberships</button>
+        <button class="nav-button" data-page="finance" type="button">◈ Finances</button>
+        <button class="nav-button" data-page="notifications" type="button">◌ Notifications</button>
+        <button class="nav-button" data-page="access" type="button">⌘ Access</button>
+        <button class="nav-button" data-page="settings" type="button">⚙ Settings</button>
+      </nav>
+      <div class="sidebar-footer"><div class="demo-badge live-badge">● Independent demo<br><span>Only local test data. No live database.</span></div></div>
+    </aside>
+
+    <main class="admin-content">
+      <header class="topbar">
+        <div class="topbar-title"><button class="icon-button mobile-menu" id="mobile-menu" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">☰</button><div><p class="eyebrow" id="business-name">Salon</p><h1 id="page-title">Dashboard</h1><p id="page-subtitle">Business overview.</p></div></div>
+        <div class="topbar-actions"><a class="secondary-button customer-link" href="index.html" target="_blank">Open customer app</a><button class="ghost-button" id="refresh-data" type="button">Refresh</button><button class="ghost-button" id="logout" type="button">Log out</button></div>
+      </header>
+      <section class="page" id="page-dashboard"></section>
+      <section class="page" id="page-calendar" hidden></section>
+      <section class="page" id="page-employees" hidden></section>
+      <section class="page" id="page-services" hidden></section>
+      <section class="page" id="page-clients" hidden></section>
+      <section class="page" id="page-waitlist" hidden></section>
+      <section class="page" id="page-reactivation" hidden></section>
+      <section class="page" id="page-loyalty" hidden></section>
+      <section class="page" id="page-plans" hidden></section>
+      <section class="page" id="page-finance" hidden></section>
+      <section class="page" id="page-notifications" hidden></section>
+      <section class="page" id="page-access" hidden></section>
+      <section class="page" id="page-settings" hidden></section>
+    </main>
+  </div>
+
+  <div id="modal-root"></div>
+  <div class="toast" id="toast" hidden></div>
+  <script src="js/demo-session.js"></script>
+  <script>if (new URLSearchParams(location.search).get('reset') === '1') { window.SOLDemoSession.reset(); history.replaceState(null, '', location.pathname); }</script>
+  <script src="js/config.js?v=3.6.15"></script>
+  
+  <script src="js/store.js"></script>
+  <script src="js/local-admin-api.js"></script>
+  <script src="js/admin-app.js?v=3.6.15"></script>
+  
+</body>
+</html>

@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta name="theme-color" content="#241820">
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Luna Admin">
+
+    <title>Luna Booking Demo | Admin</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/admin-luxury.css">
+
+    <link rel="manifest" href="admin-manifest.webmanifest">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+    <link
+        rel="icon"
+        type="image/png"
+        href="images/favicon-32.png"
+    >
+
+    <script src="js/config.js" defer></script>
+    <script src="js/supabase-client.js" defer></script>
+    <script src="js/services.js" defer></script>
+    <script src="js/admin.js" defer></script>
+</head>
+
+<body>
+    <div class="admin-app">
+
+        <div class="demo-banner demo-banner-admin" role="note">
+            <strong>DEMO ADMIN</strong>
+            <span>Demo data only • Digital Nest</span>
+        </div>
+
+        <!-- Admin login screen -->
+        <section
+            class="admin-login-screen"
+            id="admin-login-screen"
+        >
+            <div class="login-card">
+                <div class="login-logo">
+                    <img
+                        class="brand-icon"
+                        src="images/icon-192.png"
+                        alt=""
+                        width="58"
+                        height="58"
+                    >
+
+                    <span class="logo-text">
+                        <strong>Luna</strong>
+                        <small>Booking Demo</small>
+                    </span>
+                </div>
+
+                <p class="eyebrow">
+                    Administration
+                </p>
+
+                <h1>Demo admin</h1>
+
+                <p class="login-description">
+                    Open the demo admin without an account or password.
+                    All changes stay in your browser and do not affect real clients.
+                </p>
+
+                <form id="admin-login-form">
+                    <p
+                        class="login-message"
+                        id="login-message"
+                        aria-live="polite"
+                    ></p>
+
+                    <button
+                        class="primary-button"
+                        id="admin-login-button"
+                        type="submit"
+                    >
+                        Open demo admin
+                    </button>
+                </form>
+
+                <p class="demo-login-note">
+                    Feel free to test appointments, the calendar and day blocking.
+                </p>
+            </div>
+        </section>
+
+        <!-- Admin header -->
+        <header
+            class="admin-header"
+            id="admin-header"
+            hidden
+        >
+            <a class="admin-logo" href="admin.html" aria-label="Luna administration">
+                <img
+                    class="brand-icon"
+                    src="images/icon-192.png"
+                    alt=""
+                    width="46"
+                    height="46"
+                >
+
+                <span class="logo-text">
+                    <strong>Luna</strong>
+                    <small>Booking Demo</small>
+                </span>
+            </a>
+
+            <div class="admin-header-actions">
+                <span class="admin-badge">
+                    Admin
+                </span>
+
+                <button
+                    class="logout-button"
+                    id="logout-button"
+                    type="button"
+                >
+                    Log out
+                </button>
+            </div>
+        </header>
+
+        <main
+            class="admin-main"
+            id="admin-main"
+            hidden
+        >
+
+            <!-- Dashboard heading -->
+            <section class="dashboard-heading">
+                <div>
+                    <p class="eyebrow">
+                        Administration
+                    </p>
+
+                    <h1>Appointment schedule</h1>
+
+                    <p>
+                        View and manage booked appointments.
+                    </p>
+                </div>
+
+                <button
+                    class="primary-button"
+                    id="open-manual-booking-button"
+                    type="button"
+                >
+                    + Add appointment
+                </button>
+            </section>
+
+            <!-- Dashboard view selection -->
+            <div
+                class="view-switcher"
+                id="view-switcher"
+            >
+                <button
+                    class="view-button active"
+                    id="day-view-button"
+                    type="button"
+                    data-view="day"
+                >
+                    Day
+                </button>
+
+                <button
+                    class="view-button"
+                    id="month-view-button"
+                    type="button"
+                    data-view="month"
+                >
+                    Month
+                </button>
+            </div>
+
+            <div
+                class="daily-view"
+                id="daily-view"
+            >
+
+                <!-- Date navigation -->
+                <section class="date-navigation">
+                    <button
+                        class="date-arrow-button"
+                        id="previous-day-button"
+                        type="button"
+                        aria-label="Previous day"
+                    >
+                        ←
+                    </button>
+
+                    <div class="selected-date">
+                        <span id="selected-day-name">
+                            Dayas
+                        </span>
+
+                        <strong id="selected-date-label">
+                            Date
+                        </strong>
+                    </div>
+
+                    <button
+                        class="date-arrow-button"
+                        id="next-day-button"
+                        type="button"
+                        aria-label="Next day"
+                    >
+                        →
+                    </button>
+                </section>
+
+                <div class="date-actions">
+                    <button
+                        class="today-button"
+                        id="today-button"
+                        type="button"
+                    >
+                        Dayas
+                    </button>
+
+                    <label class="date-picker-label">
+                        Choose date
+
+                        <input
+                            id="admin-date-picker"
+                            type="date"
+                        >
+                    </label>
+                </div>
+
+                <!-- Full-day availability control -->
+                <section
+                    class="day-availability-card"
+                    id="day-availability-card"
+                    aria-live="polite"
+                >
+                    <span
+                        class="day-availability-icon"
+                        aria-hidden="true"
+                    >
+                        <svg viewBox="0 0 24 24" focusable="false">
+                            <rect x="3" y="5" width="18" height="16" rx="3"></rect>
+                            <path d="M8 3v4M16 3v4M3 10h18"></path>
+                            <path d="m9 15 2 2 4-4"></path>
+                        </svg>
+                    </span>
+
+                    <div class="day-availability-content">
+                        <span>Day status</span>
+
+                        <strong id="day-availability-title">
+                            Open for bookings
+                        </strong>
+
+                        <p id="day-availability-description">
+                            Clients can choose an available time slot.
+                        </p>
+                    </div>
+
+                    <button
+                        class="block-day-button"
+                        id="toggle-day-block-button"
+                        type="button"
+                    >
+                        Block entire day
+                    </button>
+                </section>
+
+                <p
+                    class="day-availability-message"
+                    id="day-availability-message"
+                    aria-live="polite"
+                ></p>
+
+                <!-- Daily statistics -->
+                <section
+                    class="daily-statistics"
+                    aria-label="Statistics for the selected day"
+                >
+                    <article class="statistic-card">
+                        <span class="statistic-icon">📅</span>
+
+                        <div>
+                            <strong id="appointments-count">
+                                0
+                            </strong>
+
+                            <span>Appointments</span>
+                        </div>
+                    </article>
+
+                    <article class="statistic-card">
+                        <span class="statistic-icon">✓</span>
+
+                        <div>
+                            <strong id="completed-count">
+                                0
+                            </strong>
+
+                            <span>Completed</span>
+                        </div>
+                    </article>
+
+                    <article class="statistic-card">
+                        <span class="statistic-icon">£</span>
+
+                        <div>
+                            <strong id="daily-revenue">
+                                0
+                            </strong>
+
+                            <span>Booked</span>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- Appointment filters -->
+                <section class="appointment-controls">
+                    <h2>Appointments</h2>
+
+                    <div
+                        class="status-filters"
+                        id="status-filters"
+                    >
+                        <button
+                            class="filter-button active"
+                            type="button"
+                            data-status="all"
+                        >
+                            All
+                        </button>
+
+                        <button
+                            class="filter-button"
+                            type="button"
+                            data-status="confirmed"
+                        >
+                            Booked
+                        </button>
+
+                        <button
+                            class="filter-button"
+                            type="button"
+                            data-status="completed"
+                        >
+                            Completed
+                        </button>
+
+                        <button
+                            class="filter-button"
+                            type="button"
+                            data-status="cancelled"
+                        >
+                            Cancelled
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Appointments will be added with JavaScript -->
+                <section
+                    class="appointments-list"
+                    id="appointments-list"
+                    aria-live="polite"
+                ></section>
+
+                <!-- Empty state -->
+                <section
+                    class="empty-state"
+                    id="empty-state"
+                    hidden
+                >
+                    <span aria-hidden="true">📆</span>
+
+                    <h2>No appointments</h2>
+
+                    <p>
+                        There are currently no bookings for the selected date.
+                    </p>
+                </section>
+
+            </div>
+
+            <!-- Monthly calendar view -->
+            <section
+                class="month-view"
+                id="month-view"
+                hidden
+            >
+                <div class="month-navigation">
+                    <button
+                        class="date-arrow-button"
+                        id="previous-month-button"
+                        type="button"
+                        aria-label="Previous month"
+                    >
+                        ←
+                    </button>
+
+                    <div class="selected-month">
+                        <span>Month overview</span>
+
+                        <h2 id="selected-month-label">
+                            Month
+                        </h2>
+                    </div>
+
+                    <button
+                        class="date-arrow-button"
+                        id="next-month-button"
+                        type="button"
+                        aria-label="Next month"
+                    >
+                        →
+                    </button>
+                </div>
+
+                <div class="calendar-weekdays">
+                    <span>Mon</span>
+                    <span>Tue</span>
+                    <span>Wed</span>
+                    <span>Thu</span>
+                    <span>Fri</span>
+                    <span>Sat</span>
+                    <span>Sun</span>
+                </div>
+
+                <div
+                    class="month-calendar"
+                    id="month-calendar"
+                    aria-live="polite"
+                ></div>
+
+                <div class="calendar-legend">
+                    <span>
+                        <i class="legend-today"></i>
+                        Dayas
+                    </span>
+
+                    <span>
+                        <i class="legend-booked"></i>
+                        Has appointments
+                    </span>
+
+                    <span>
+                        <i class="legend-blocked"></i>
+                        Blocked day
+                    </span>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Manual appointment modal -->
+        <div
+            class="modal-overlay"
+            id="manual-booking-modal"
+            hidden
+        >
+            <section
+                class="modal"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="manual-booking-title"
+            >
+                <div class="modal-header">
+                    <div>
+                        <p class="eyebrow">New appointment</p>
+
+                        <h2 id="manual-booking-title">
+                            Add appointment manually
+                        </h2>
+                    </div>
+
+                    <button
+                        class="close-modal-button"
+                        id="close-modal-button"
+                        type="button"
+                        aria-label="Close window"
+                    >
+                        ×
+                    </button>
+                </div>
+
+                <form id="manual-booking-form">
+                    <div class="form-field">
+                        <label for="manual-service">
+                            Service
+                        </label>
+
+                        <select
+                            id="manual-service"
+                            name="manual-service"
+                            required
+                        >
+                            <option value="">
+                                Choose a service
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="manual-date">
+                                Date
+                            </label>
+
+                            <input
+                                id="manual-date"
+                                name="manual-date"
+                                type="date"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-field">
+                            <label for="manual-time">
+                                Time
+                            </label>
+
+                            <input
+                                id="manual-time"
+                                name="manual-time"
+                                type="time"
+                                step="1800"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="manual-customer-name">
+                            Client name
+                        </label>
+
+                        <input
+                            id="manual-customer-name"
+                            name="manual-customer-name"
+                            type="text"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-field">
+                        <label for="manual-customer-phone">
+                            Phone number
+                        </label>
+
+                        <input
+                            id="manual-customer-phone"
+                            name="manual-customer-phone"
+                            type="tel"
+                            autocomplete="tel"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-field">
+                        <label for="manual-customer-note">
+                            Note
+                            <span>optional</span>
+                        </label>
+
+                        <textarea
+                            id="manual-customer-note"
+                            name="manual-customer-note"
+                            rows="3"
+                        ></textarea>
+                    </div>
+
+                    <p
+                        class="form-message"
+                        id="manual-booking-message"
+                        aria-live="polite"
+                    ></p>
+
+                    <button
+                        class="primary-button"
+                        type="submit"
+                    >
+                        Save appointment
+                    </button>
+                </form>
+            </section>
+        </div>
+
+    </div>
+
+    <script src="js/pwa.js"></script>
+</body>
+</html>

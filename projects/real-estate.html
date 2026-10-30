@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="description" content="3D Real Estate case study — an interactive property explorer by Sasa Aleksic."/>
+<meta name="theme-color" content="#faf9f6"/>
+<title>3D Real Estate Case Study — Sasa Aleksic</title>
+<link href="../assets/styles.css" rel="stylesheet"/>
+<script defer src="../assets/main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header wrap">
+<a aria-label="Sasa Aleksic, homepage" class="wordmark" href="../index.html">SA<span class="dot">.</span></a>
+<nav aria-label="Main navigation" class="site-nav"><a href="../index.html#projects">Projects</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav>
+</header>
+<main class="case-study wrap" id="main">
+<a class="back-link" href="../index.html#projects">← Back to projects</a>
+<p class="section-kicker">CASE STUDY / 03</p>
+<h1>3D Real Estate <span class="muted">— Interactive Property Explorer</span></h1>
+<p class="case-lead">A browser-based property showcase that lets visitors explore a building, compare demonstration apartments and step inside selected layouts.</p>
+<div class="demo-actions"><a class="button button-dark" href="https://digital-nest-3d-real-estate-en.netlify.app/" rel="noopener noreferrer" target="_blank">Explore the live 3D demo <span aria-hidden="true">↗</span></a></div>
+<p class="demo-disclaimer">This English version is a portfolio demonstration. Apartment details and marker positions are illustrative; the 3D model does not define actual apartment boundaries.</p>
+<div class="case-facts">
+<div><small>Project type</small><strong>Interactive 3D property experience</strong></div>
+<div><small>Focus</small><strong>3D navigation &amp; apartment discovery</strong></div>
+<div><small>Frontend</small><strong>HTML, CSS &amp; JavaScript</strong></div>
+<div><small>3D scene</small><strong>Blender, GLB models</strong></div>
+</div>
+<section class="estate-preview" aria-labelledby="estate-preview-title">
+<div class="screenshots-heading"><div><p class="section-kicker">PROJECT PREVIEW</p><h2 id="estate-preview-title">See the experience</h2></div><p>Real screenshots from the English demo, showing the building, apartment selection, floor plan and interior walkthrough.</p></div>
+<div class="estate-screenshot-grid">
+<figure><img src="../assets/screenshots/real-estate-building-overview.jpg" alt="Interactive 3D view of the residential building with apartment list and viewer controls" loading="lazy"/><figcaption>Building overview</figcaption></figure>
+<figure><img src="../assets/screenshots/real-estate-apartment-selection.jpg" alt="3D building with apartment 202 selected and apartment comparison controls" loading="lazy"/><figcaption>Apartment selection</figcaption></figure>
+<figure><img src="../assets/screenshots/real-estate-apartment-details.jpg" alt="Apartment 202 details showing its 66 square metre floor plan" loading="lazy"/><figcaption>Apartment details &amp; floor plan</figcaption></figure>
+<figure><img src="../assets/screenshots/real-estate-interior-walkthrough.jpg" alt="First-person walkthrough inside the apartment living room" loading="lazy"/><figcaption>Interior walkthrough</figcaption></figure>
+</div>
+</section>
+<div class="case-layout">
+<aside class="case-aside"><p>ON THIS PAGE</p><a href="#overview">Overview</a><a href="#experience">The experience</a><a href="#approach">Design &amp; development</a><a href="#challenges">Challenges</a><a href="#scope">Demo scope</a><a href="#reflection">What I learned</a></aside>
+<div class="case-text">
+<section id="overview"><h2>Overview</h2><p>3D Real Estate presents a residential building as an interactive browser experience. Visitors can inspect the exterior, select a demonstration apartment and continue into more detailed property views.</p><p>I developed this as part of Digital Nest and adapted the English version for portfolio demonstration. The project brings together a prepared 3D environment and a set of interface controls designed to make exploration understandable on desktop and mobile.</p></section>
+<section id="experience"><h2>The experience</h2><div class="feature-list">
+<div><span>01</span><div><h3>Explore the building</h3><p>Visitors can rotate and zoom the building, reset the camera, switch between quick views or enable slow automatic rotation.</p></div></div>
+<div><span>02</span><div><h3>Find and compare apartments</h3><p>Six demonstration apartments can be selected from the list or by choosing a marker on the building. A comparison view places two apartments side by side.</p></div></div>
+<div><span>03</span><div><h3>Continue into the property</h3><p>Apartment detail views connect the 3D overview with floor plans, downloadable information and an interior walkthrough for selected layouts.</p></div></div>
+</div></section>
+<section id="approach"><h2>Design &amp; development</h2><p>I prepared the building scene and surrounding environment in Blender, then brought the GLB models into a browser-based interface. The page combines the 3D viewer with clear controls and an apartment list, keeping the main actions visible alongside the model.</p><p>The experience was refined for both desktop and mobile use. Short guidance helps first-time visitors understand how to rotate the model, choose an apartment and move into its details.</p></section>
+<section id="challenges"><h2>Challenges and solutions</h2><div class="feature-list">
+<div><span>01</span><div><h3>Making a 3D model useful for a property search</h3><p>The building is paired with apartment markers, a selectable list and clear detail routes, so the model supports a concrete browsing task.</p></div></div>
+<div><span>02</span><div><h3>Keeping controls clear around a large viewer</h3><p>Camera controls, quick views and apartment information are grouped into a supporting panel, with layout adjustments for smaller screens.</p></div></div>
+<div><span>03</span><div><h3>Separating demonstration information from real property data</h3><p>The English demo labels its apartment data as illustrative and keeps the experience self-contained for portfolio visitors.</p></div></div>
+</div></section>
+<section id="scope"><h2>Demo scope</h2><p>The live English site is for demonstration. Its apartment names, details and marker positions are examples, and the model should not be interpreted as a survey of actual unit boundaries. The site does not include investor contact or sales functionality.</p></section>
+<section id="reflection"><h2>What I learned</h2><p>This project gave me practical experience combining a 3D scene with a multi-step property exploration flow. I worked across scene preparation, responsive interface design, JavaScript interactions and hands-on testing on phone and desktop.</p><p>It also showed how small guidance cues and clear controls can make a complex visual experience easier to explore.</p></section>
+</div></div>
+<div class="case-end"><p>Explore the project</p><a class="button button-dark" href="https://digital-nest-3d-real-estate-en.netlify.app/" rel="noopener noreferrer" target="_blank">Open the live 3D demo ↗</a><p class="case-small">The English site is presented here as a technical portfolio project.</p></div>
+</main>
+<footer class="site-footer wrap"><span>© <span data-year>2026</span> Sasa Aleksic</span><span>Built with HTML, CSS &amp; JavaScript</span><a href="../index.html">Home ↑</a></footer>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta http-equiv="refresh" content="0; url=admin.html?full=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0907">
+  <title>SOL by Digital Nest | Owner</title>
+  <link rel="icon" type="image/svg+xml" href="images/sol-eclipse-favicon.svg?v=3.6.15">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/sol-eclipse-favicon-32.png?v=3.6.15">
+  <link rel="shortcut icon" href="images/sol-eclipse-favicon.ico?v=3.6.15">
+  <link rel="apple-touch-icon" href="images/admin-icon-192.png?v=3.6.15">
+  <link rel="manifest" href="owner-mobile-manifest.webmanifest">
+  <link rel="stylesheet" href="css/shared.css?v=3.6.15">
+  <link rel="stylesheet" href="css/owner-mobile.css?v=3.6.15">
+  <link rel="stylesheet" href="css/sol-theme.css?v=3.6.15">
+</head>
+<body class="owner-mobile-app">
+  <section class="owner-mobile-auth" id="owner-mobile-auth" hidden>
+    <div class="owner-mobile-auth-card">
+      <div class="brand-lockup"><span class="brand-mark" aria-hidden="true">SOL</span><span><strong>SOL</strong><small>by Digital Nest · Owner</small></span></div>
+      <p class="eyebrow">Owner access</p>
+      <h1>Pregled salona sa telefona</h1>
+      <p>A quick overview of bookings, revenue and activity while away from the salon.</p>
+      <form id="owner-mobile-login" class="owner-mobile-login-form">
+        <label class="field"><span>Email</span><input id="owner-mobile-email" type="email" autocomplete="username" required></label>
+        <label class="field"><span>Password</span><input id="owner-mobile-password" type="password" autocomplete="current-password" required></label>
+        <button class="primary-button" type="submit">Sign in</button>
+        <p class="owner-mobile-message" id="owner-mobile-message"></p>
+      </form>
+    </div>
+  </section>
+
+  <div class="owner-mobile-shell" id="owner-mobile-shell" hidden>
+    <header class="owner-mobile-header">
+      <div class="brand-lockup"><span class="brand-mark" aria-hidden="true">SOL</span><span><strong>SOL</strong><small>by Digital Nest</small></span></div>
+      <button class="owner-mobile-avatar" id="owner-mobile-refresh" type="button" aria-label="Refresh">↻</button>
+    </header>
+
+    <main class="owner-mobile-main">
+      <section class="owner-mobile-hero">
+        <div><p class="eyebrow">Today</p><h1 id="owner-mobile-date">Business overview</h1><p id="owner-mobile-updated">Loading...</p></div>
+        <span class="owner-live-dot">● Live</span>
+      </section>
+
+      <section class="owner-money-card">
+        <span>Today's revenue</span>
+        <strong id="mobile-revenue-today">£0</strong>
+        <div class="owner-money-meta"><span id="mobile-completed-today">0 completed</span><span id="mobile-net-today">Salon: £0</span></div>
+      </section>
+
+      <section class="owner-kpi-grid">
+        <article><span>Today's appointments</span><strong id="mobile-appts-today">0</strong></article>
+        <article><span>Remaining</span><strong id="mobile-upcoming-today">0</strong></article>
+        <article><span>Cancelled</span><strong id="mobile-cancelled-today">0</strong></article>
+        <article><span>No-show</span><strong id="mobile-noshow-today">0</strong></article>
+      </section>
+
+      <section class="owner-mobile-section">
+        <div class="owner-mobile-section-head"><div><p class="eyebrow">Appointments</p><h2>Today's schedule</h2></div></div>
+        <div id="mobile-today-list" class="owner-appointment-list"></div>
+      </section>
+
+      <section class="owner-mobile-section">
+        <div class="owner-mobile-section-head"><div><p class="eyebrow">Finances</p><h2>Quick overview</h2></div></div>
+        <div class="owner-finance-list">
+          <div><span>Ova nedelja</span><strong id="mobile-revenue-week">£0</strong></div>
+          <div><span>Ovaj mesec</span><strong id="mobile-revenue-month">£0</strong></div>
+          <div><span>Provizije dayss</span><strong id="mobile-commissions-today">£0</strong></div>
+          <div><span>Packages / memberships today</span><strong id="mobile-plan-sales-today">£0</strong></div>
+        </div>
+      </section>
+
+      <section class="owner-mobile-section">
+        <div class="owner-mobile-section-head"><div><p class="eyebrow">Salon</p><h2>What's happening</h2></div></div>
+        <div class="owner-employee-table-wrap">
+          <table class="owner-employee-table" aria-label="Today's appointments by staff member">
+            <thead><tr><th>Staff</th><th>Bookedi</th><th>Completed</th></tr></thead>
+            <tbody id="mobile-employee-activity"></tbody>
+          </table>
+        </div>
+        <div class="owner-alert-grid">
+          <article><span>Waiting list</span><strong id="mobile-waitlist">0</strong></article>
+          <article><span>Notifiedi</span><strong id="mobile-waitlist-notified">0</strong></article>
+        </div>
+      </section>
+    </main>
+
+    <nav class="owner-mobile-nav">
+      <button class="active" type="button" data-mobile-scroll="top">⌂<span>Pregled</span></button>
+      <button type="button" data-mobile-scroll="schedule">▣<span>Appointments</span></button>
+      <a href="admin.html?full=1">⚙<span>Full admin</span></a>
+      <button id="owner-mobile-logout" type="button">↪<span>Log out</span></button>
+    </nav>
+  </div>
+
+  <div class="toast" id="owner-mobile-toast" hidden></div>
+  <script src="js/demo-session.js"></script>
+  <script>if (new URLSearchParams(location.search).get('reset') === '1') { window.SOLDemoSession.reset(); history.replaceState(null, '', location.pathname); }</script>
+  <script src="js/config.js?v=3.6.15"></script>
+  
+  <script src="js/local-admin-api.js"></script>
+  <script src="js/owner-mobile.js?v=3.6.15"></script>
+  
+</body>
+</html>

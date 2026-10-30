@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Online appointment booking demo — Luna Booking by Digital Nest."
+    >
+
+    <meta name="theme-color" content="#241820">
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Luna Booking">
+
+    <title>Luna Booking Demo | Online Booking</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/luxury.css">
+
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+    <link
+        rel="icon"
+        type="image/png"
+        href="images/favicon-32.png"
+    >
+
+    <script src="js/config.js" defer></script>
+    <script src="js/supabase-client.js" defer></script>
+    <script src="js/services.js" defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+    <div class="app-container">
+
+        <div class="demo-banner" role="note">
+            <strong>DEMO VERSION</strong>
+            <span>Online booking example • Digital Nest</span>
+        </div>
+
+        <!-- Salon header -->
+        <header class="salon-header">
+            <a class="salon-logo" href="index.html" aria-label="Luna Booking home">
+                <img
+                    class="brand-icon"
+                    src="images/icon-192.png"
+                    alt=""
+                    width="48"
+                    height="48"
+                >
+
+                <span class="logo-text">
+                    <strong>Luna</strong>
+                    <small>Booking Demo</small>
+                </span>
+            </a>
+
+            <span class="header-status">
+                <i aria-hidden="true"></i>
+                Online booking
+            </span>
+        </header>
+
+        <main>
+
+            <!-- Welcome screen -->
+            <section
+                class="screen welcome-screen"
+                id="welcome-screen"
+            >
+                <div class="welcome-hero">
+                    <span class="hero-glow hero-glow-one" aria-hidden="true"></span>
+                    <span class="hero-glow hero-glow-two" aria-hidden="true"></span>
+
+                    <div class="welcome-decoration" aria-hidden="true">
+                        <span>✦</span>
+                        <span class="decoration-line"></span>
+                        <span>✦</span>
+                    </div>
+
+                    <img
+                        class="welcome-logo"
+                        src="images/icon-192.png"
+                        alt="Luna Booking"
+                        width="250"
+                        height="260"
+                    >
+
+                    <p class="eyebrow">Demo application</p>
+
+                    <h1>Appointments without calls or messages</h1>
+
+                    <p class="welcome-description">
+                        This is a salon demo. Choose a service, date and available time slot in just a few moments.
+                    </p>
+
+                    <div class="welcome-actions">
+                        <button
+                            class="primary-button"
+                            id="start-booking-button"
+                            type="button"
+                        >
+                            <span>Book an appointment</span>
+                            <span aria-hidden="true">→</span>
+                        </button>
+
+                        <button
+                            class="secondary-button"
+                            id="view-appointments-button"
+                            type="button"
+                        >
+                            My appointments
+                        </button>
+                    </div>
+
+                    <p class="hero-note">
+                        <span aria-hidden="true">✓</span>
+                        Feel free to create a test appointment
+                    </p>
+                </div>
+
+                <div class="salon-details">
+                    <div class="detail-item">
+                        <span class="detail-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+                                <circle cx="12" cy="10" r="2.5"></circle>
+                            </svg>
+                        </span>
+
+                        <div>
+                            <strong>Location</strong>
+                            <span>Demo location, London</span>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <circle cx="12" cy="12" r="9"></circle>
+                                <path d="M12 7v5l3 2"></path>
+                            </svg>
+                        </span>
+
+                        <div>
+                            <strong>Opening hours</strong>
+                            <span id="salon-working-hours">
+                                Loading opening hours...
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <section class="location-section">
+                    <p class="eyebrow">Find us</p>
+
+                    <h2>Demo location</h2>
+
+                    <div class="map-container">
+                        <iframe
+                            src="https://www.google.com/maps?q=London&z=14&output=embed"
+                            title="Demo location Luna Booking aplikacije"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                        ></iframe>
+                    </div>
+
+                    <a
+                        class="map-link"
+                        href="https://www.google.com/maps/search/?api=1&query=London"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Open in Google Maps
+                    </a>
+                </section>
+
+            </section>
+
+            <!-- My appointments screen -->
+            <section
+                class="screen my-appointments-screen"
+                id="my-appointments-screen"
+                hidden
+            >
+                <button
+                    class="back-button"
+                    id="appointments-back-button"
+                    type="button"
+                    aria-label="Back"
+                >
+                    ←
+                </button>
+
+                <p class="eyebrow">Your bookings</p>
+
+                <h2>My appointments</h2>
+
+                <p class="screen-description">
+                    View and cancel your appointments here.
+                </p>
+
+                <p
+                    class="customer-appointments-message"
+                    id="customer-appointments-message"
+                    aria-live="polite"
+                ></p>
+
+                <div id="customer-appointments-list">
+                    <p>You currently have no booked appointments.</p>
+                </div>
+            </section>
+
+            <!-- Service selection screen -->
+            <section
+                class="screen service-screen"
+                id="service-screen"
+                hidden
+            >
+                <div class="screen-top">
+                    <button
+                        class="back-button"
+                        id="service-back-button"
+                        type="button"
+                        aria-label="Back to home"
+                    >
+                        ←
+                    </button>
+
+                    <span class="step-indicator">
+                        Step 1 of 3
+                    </span>
+                </div>
+
+                <div class="screen-heading">
+                    <p class="eyebrow">Our services</p>
+                    <h2>Choose a service</h2>
+
+                    <p>
+                        Select the treatment you would like to book.
+                    </p>
+                </div>
+
+                <!-- Service cards will be added with JavaScript -->
+                <div
+                    class="services-list"
+                    id="services-list"
+                ></div>
+            </section>
+
+            <!-- Date and time selection screen -->
+            <section
+                class="screen date-time-screen"
+                id="date-time-screen"
+                hidden
+            >
+                <div class="screen-top">
+                    <button
+                        class="back-button"
+                        id="date-time-back-button"
+                        type="button"
+                        aria-label="Back to service selection"
+                    >
+                        ←
+                    </button>
+
+                    <span class="step-indicator">
+                        Step 2 of 3
+                    </span>
+                </div>
+
+                <div class="screen-heading">
+                    <p class="eyebrow">Date and time</p>
+                    <h2>Choose an appointment</h2>
+                </div>
+
+                <!-- Selected service summary -->
+                <article class="selected-service-card">
+                    <div>
+                        <span>Selected service</span>
+                        <strong id="selected-service-name">
+                            Service
+                        </strong>
+                    </div>
+
+                    <div class="selected-service-details">
+                        <span id="selected-service-duration">
+                            0 min
+                        </span>
+
+                        <strong id="selected-service-price">
+                            £0
+                        </strong>
+                    </div>
+                </article>
+
+                <div class="booking-field">
+                    <label for="booking-date">
+                        Choose a date
+                    </label>
+
+                    <input
+                        id="booking-date"
+                        name="booking-date"
+                        type="date"
+                    >
+                </div>
+
+                <div class="time-selection">
+                    <h3>Available times</h3>
+
+                    <p
+                        class="time-instruction"
+                        id="time-instruction"
+                    >
+                        Choose a date first.
+                    </p>
+
+                    <div
+                        class="time-slots"
+                        id="time-slots"
+                    ></div>
+                </div>
+
+                <button
+                    class="primary-button"
+                    id="continue-to-details-button"
+                    type="button"
+                    disabled
+                >
+                    Continue
+                </button>
+            </section>
+
+            <!-- Customer details screen -->
+            <section
+                class="screen customer-details-screen"
+                id="customer-details-screen"
+                hidden
+            >
+                <div class="screen-top">
+                    <button
+                        class="back-button"
+                        id="details-back-button"
+                        type="button"
+                        aria-label="Back to appointment selection"
+                    >
+                        ←
+                    </button>
+
+                    <span class="step-indicator">
+                        Step 3 of 3
+                    </span>
+                </div>
+
+                <div class="screen-heading">
+                    <p class="eyebrow">One last step</p>
+                    <h2>Your details</h2>
+
+                    <p>
+                        Enter your details to save the appointment.
+                    </p>
+                </div>
+
+                <!-- Booking summary -->
+                <article class="booking-summary">
+                    <h3>Selected appointment</h3>
+
+                    <div class="summary-row">
+                        <span>Service</span>
+                        <strong id="summary-service"></strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Date</span>
+                        <strong id="summary-date"></strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Time</span>
+                        <strong id="summary-time"></strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Price</span>
+                        <strong id="summary-price"></strong>
+                    </div>
+                </article>
+
+                <div class="demo-data-note">
+                        <strong>Demo:</strong> use a fictional name and phone number. Do not enter sensitive information.
+                    </div>
+
+                    <form id="booking-form">
+                    <div class="booking-field">
+                        <label for="customer-name">
+                            Full name
+                        </label>
+
+                        <input
+                            id="customer-name"
+                            name="customer-name"
+                            type="text"
+                            placeholder="For example: Emma Taylor"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+
+                    <div class="booking-field">
+                        <label for="customer-phone">
+                            Phone number
+                        </label>
+
+                        <input
+                            id="customer-phone"
+                            name="customer-phone"
+                            type="tel"
+                            placeholder="For example: 07123 456789"
+                            autocomplete="tel"
+                            required
+                        >
+                    </div>
+
+                    <div class="booking-field">
+                        <label for="customer-email">
+                            Email
+                            <span class="optional-label">
+                                optional
+                            </span>
+                        </label>
+
+                        <input
+                            id="customer-email"
+                            name="customer-email"
+                            type="email"
+                            placeholder="marija@email.com"
+                            autocomplete="email"
+                        >
+                    </div>
+
+                    <div class="booking-field">
+                        <label for="customer-note">
+                            Note
+                            <span class="optional-label">
+                                optional
+                            </span>
+                        </label>
+
+                        <textarea
+                            id="customer-note"
+                            name="customer-note"
+                            rows="4"
+                            placeholder="Add a test note..."
+                        ></textarea>
+                    </div>
+
+                    <p
+                        class="booking-form-message"
+                        id="booking-form-message"
+                        aria-live="polite"
+                    ></p>
+
+                    <p class="booking-privacy-notice">
+                        Your details are used only to manage this booking.
+
+                        <a
+                            href="privacy.html"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Read the privacy notice.
+                        </a>
+                    </p>
+
+                    <button
+                        class="primary-button"
+                        type="submit"
+                    >
+                        Confirm booking
+                    </button>
+                </form>
+            </section>
+
+            
+
+            <!-- Booking confirmation screen -->
+            <section
+                class="screen confirmation-screen"
+                id="confirmation-screen"
+                hidden
+            >
+                <div class="confirmation-icon" aria-hidden="true">
+                    ✓
+                </div>
+
+                <p class="eyebrow">Appointment saved</p>
+
+                <h2>Your appointment is booked!</h2>
+
+                <p class="confirmation-message">
+                    Thank you for testing the Luna Booking demo.
+                </p>
+
+                <article class="booking-summary confirmation-summary">
+                    <div class="summary-row">
+                        <span>Service</span>
+                        <strong id="confirmation-service"></strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Date</span>
+                        <strong id="confirmation-date"></strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Time</span>
+                        <strong id="confirmation-time"></strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Name</span>
+                        <strong id="confirmation-name"></strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Phone</span>
+                        <strong id="confirmation-phone"></strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Price</span>
+                        <strong id="confirmation-price"></strong>
+                    </div>
+                </article>
+
+                <button
+                    class="secondary-button"
+                    id="new-booking-button"
+                    type="button"
+                >
+                    Book another appointment
+                </button>
+            </section>
+
+            
+
+        </main>
+
+        <footer class="salon-footer">
+            <p>© 2026 Luna Booking Demo • Digital Nest</p>
+
+            <a href="privacy.html">
+                Privacy notice
+            </a>
+        </footer>
+
+    </div>
+
+    <script src="js/pwa.js"></script>
+</body>
+</html>
