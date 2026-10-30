@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <link
+        rel="icon"
+        href="favicon.svg"
+        type="image/svg+xml"
+    >
+
+    <title>North Café | Digital Menu</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="customer-app">
+        <!-- Café information and table number -->
+        <header class="customer-header">
+            <p class="header-label">Digital menu</p>
+
+            <h1>North Café</h1>
+
+            <p class="table-info">
+                Table
+                <span id="table-number">--</span>
+            </p>
+
+            <button
+                id="view-orders-button"
+                type="button"
+                hidden
+            >
+                View my orders
+            </button>
+        </header>
+
+        <!-- Menu category controls -->
+        <nav
+            class="category-navigation"
+            aria-label="Menu categories"
+        >
+            <button
+                class="category-button active"
+                type="button"
+                data-category="all"
+            >
+                All
+            </button>
+
+            <button
+                class="category-button"
+                type="button"
+                data-category="coffee"
+            >
+                Coffee
+            </button>
+
+            <button
+                class="category-button"
+                type="button"
+                data-category="tea"
+            >
+                Tea
+            </button>
+
+            <button
+                class="category-button"
+                type="button"
+                data-category="cold-drinks"
+            >
+                Cold drinks
+            </button>
+        </nav>
+
+        <!-- Drinks will be added here with JavaScript -->
+        <main class="menu-section">
+            <div class="menu-heading">
+                <h2>Our menu</h2>
+
+                <p>
+                    Choose your drinks and place your order.
+                </p>
+            </div>
+
+            <div
+                class="menu-list"
+                id="menu-list"
+            ></div>
+        </main>
+
+        <!-- Displays the customer's current order  KORPA-->
+        <section
+            class="cart-panel"
+            id="cart-panel"
+            hidden
+        >
+            <button
+                class="back-to-menu-button"
+                id="close-cart-button"
+                type="button"
+            >
+                Back to menu
+            </button>
+
+            <header class="cart-header">
+                <p>Your order</p>
+
+                <h2>
+                    Table
+                    <span id="cart-table-number">--</span>
+                </h2>
+            </header>
+
+            <!-- Selected drinks will be displayed here -->
+            <div
+                class="cart-items"
+                id="cart-items"
+            ></div>
+
+            <div class="order-summary">
+                <span>Total</span>
+
+                <strong id="order-total">£0.00</strong>
+            </div>
+
+            <label for="order-note">
+                Order note (optional)
+            </label>
+
+            <textarea
+                id="order-note"
+                rows="3"
+                maxlength="300"
+                placeholder="For example: no sugar, oat milk..."
+            ></textarea>
+
+            <button
+                class="place-order-button"
+                id="place-order-button"
+                type="button"
+            >
+                Place order
+            </button>
+        </section>
+
+        <!-- Confirms that the order was successfully placed -->
+        <section
+            class="order-confirmation"
+            id="order-confirmation"
+            hidden
+        >
+            <p class="confirmation-label">
+                Order received
+            </p>
+
+            <h2>Thank you!</h2>
+
+            <p>
+                Your order has been sent to the café.
+            </p>
+
+            <p class="browser-reminder">
+                <strong>Keep tracking your order</strong>
+
+                Open this page in your browser before closing it.
+            </p>
+
+            <div class="confirmation-details">
+                <h3>Your orders</h3>
+
+                <div id="customer-orders-list"></div>
+            </div>
+
+            <button
+                id="order-more-button"
+                type="button"
+            >
+                Order more drinks
+            </button>
+        </section>
+
+        <!-- Opens the customer's current order -->
+        <button
+            class="cart-button"
+            id="cart-button"
+            type="button"
+            hidden
+        >
+            <span>View order</span>
+
+            <span id="cart-item-count">0 items</span>
+
+            <span id="cart-total">£0.00</span>
+        </button>
+    </div>
+
+    <script src="menu-data.js"></script>
+    <script src="demo-store.js"></script>
+    <script src="customer.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="description" content="Café QR ordering system case study — a customer ordering flow and staff dashboard by Sasa Aleksic."/>
+<meta name="theme-color" content="#faf9f6"/>
+<title>QR Ordering Case Study — Sasa Aleksic</title>
+<link href="../assets/styles.css" rel="stylesheet"/>
+<script defer src="../assets/main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header wrap">
+<a aria-label="Sasa Aleksic, homepage" class="wordmark" href="../index.html">SA<span class="dot">.</span></a>
+<nav aria-label="Main navigation" class="site-nav"><a href="../index.html#projects">Projects</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav>
+</header>
+<main class="case-study wrap" id="main">
+<a class="back-link" href="../index.html#projects">← Back to projects</a>
+<p class="section-kicker">CASE STUDY / 04</p>
+<h1>QR Ordering <span class="muted">— Café Ordering System</span></h1>
+<p class="case-lead">A mobile-first ordering journey that connects a table menu with a staff dashboard, from the first drink selection through to order completion.</p>
+<div class="demo-actions"><a class="button button-dark" href="../demos/qr-ordering/index.html?table=1" rel="noopener noreferrer" target="_blank">Try customer ordering <span aria-hidden="true">↗</span></a><a class="button button-quiet" href="../demos/qr-ordering/staff.html" rel="noopener noreferrer" target="_blank">Open staff dashboard <span aria-hidden="true">↗</span></a></div>
+<p class="demo-disclaimer">This portfolio preview stores sample orders and menu settings in the browser. Open the customer menu and staff dashboard in the same browser and on the same site to see updates between them. No real orders are sent.</p>
+<div class="case-facts">
+<div><small>Project type</small><strong>QR café ordering app</strong></div>
+<div><small>Customer flow</small><strong>Menu, basket &amp; order status</strong></div>
+<div><small>Staff tools</small><strong>Orders &amp; menu availability</strong></div>
+<div><small>Demo storage</small><strong>Browser localStorage</strong></div>
+</div>
+<section class="case-visual case-visual-real qr-case-preview" aria-label="QR Ordering customer and staff screens">
+<div class="case-visual-header"><span class="tiny-circle"></span><span>NORTH CAFÉ / QR ORDERING</span></div>
+<div class="case-visual-shots">
+<figure><img class="is-portrait" src="../assets/screenshots/qr-ordering-customer.png" alt="North Café mobile customer menu showing categories, drinks and prices" loading="eager"/><figcaption>Customer menu</figcaption></figure>
+<figure><img src="../assets/screenshots/qr-ordering-staff.png" alt="North Café staff dashboard with an active order and menu management controls" loading="eager"/><figcaption>Staff order dashboard</figcaption></figure>
+</div>
+</section>
+<div class="case-layout">
+<aside class="case-aside"><p>ON THIS PAGE</p><a href="#overview">Overview</a><a href="#customer-flow">Customer flow</a><a href="#staff-workflow">Staff workflow</a><a href="#implementation">Implementation</a><a href="#scope">Demo scope</a><a href="#learning">What it demonstrates</a></aside>
+<div class="case-text">
+<section id="overview"><h2>Overview</h2><p>QR Ordering gives café customers a direct route from a table QR code to a digital menu and order. The staff side brings incoming orders and menu availability into a separate dashboard.</p><p>The portfolio version keeps the complete interaction available without relying on the original hosted backend. It uses fictional menu items and browser-local data so visitors can explore both sides of the flow.</p></section>
+<section id="customer-flow"><h2>The customer flow</h2><div class="feature-list"><div><span>01</span><div><h3>Open a table menu</h3><p>A table number in the page address identifies the customer’s table and carries through to the basket and order.</p></div></div><div><span>02</span><div><h3>Build an order</h3><p>Customers browse menu categories, add drinks, adjust quantities and include an optional note before placing an order.</p></div></div><div><span>03</span><div><h3>Follow order progress</h3><p>The customer view reflects staff updates as an order moves from received to preparing, ready and served.</p></div></div></div></section>
+<section id="staff-workflow"><h2>The staff workflow</h2><p>The dashboard separates active orders from completed orders. Staff can advance each order through its statuses, manage which drinks are available and enable a sound alert for incoming orders.</p></section>
+<section id="implementation"><h2>How the demo works</h2><p>The interface is built with HTML, CSS and vanilla JavaScript. In this portfolio edition, one localStorage data store is shared by the customer page and staff dashboard. Browser storage events and page refreshes keep the views in sync when both pages use the same browser profile and origin.</p><p>This is intentionally a single-browser demonstration. It does not synchronise data between different visitors or devices.</p></section>
+<section id="scope"><h2>Demo scope</h2><p>Menu items, prices and orders are fictional. The demo does not process payments, send orders to a café or use real customer information. Clearing the browser’s site data removes its saved demo state.</p></section>
+<section id="learning"><h2>What it demonstrates</h2><p>This project brings together a customer-facing mobile flow and an operational dashboard. It demonstrates form handling, cart calculations, persistent browser state, status transitions and consistent responsive interface patterns across two related views.</p></section>
+</div></div>
+<div class="case-end"><p>Try the complete ordering flow</p><div class="demo-actions"><a class="button button-dark" href="../demos/qr-ordering/index.html?table=1" rel="noopener noreferrer" target="_blank">Open customer menu ↗</a><a class="button button-quiet" href="../demos/qr-ordering/staff.html" rel="noopener noreferrer" target="_blank">Open staff dashboard ↗</a></div><p class="case-small">Use both pages in the same browser to see local demo orders update.</p></div>
+</main>
+<footer class="site-footer wrap"><span>© <span data-year>2026</span> Sasa Aleksic</span><span>Built with HTML, CSS &amp; JavaScript</span><a href="../index.html">Home ↑</a></footer>
+</body>
+</html>

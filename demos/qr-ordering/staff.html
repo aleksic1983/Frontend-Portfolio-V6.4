@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <title>North Café | Demo Staff Orders</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="staff-app" id="staff-dashboard">
+        <header class="staff-header">
+            <div><p class="header-label">North Café · Portfolio demo</p><h1>Customer orders</h1></div>
+            <div class="pending-orders">Active orders: <strong id="active-order-count">0</strong></div>
+            <p id="new-order-alert" role="status" aria-live="polite" hidden>New order received.</p>
+            <p class="demo-storage-note">Demo data is saved in this browser only. Open the customer menu and this dashboard in tabs from the same local server.</p>
+        </header>
+        <div class="order-view-controls">
+            <button id="active-orders-button" type="button" aria-pressed="true">Active orders</button>
+            <button id="order-history-button" type="button" aria-pressed="false">Order history</button>
+            <button id="enable-sound-button" type="button">Enable sound alerts</button>
+            <button id="refresh-orders-button" type="button">Refresh orders</button>
+            <button id="reset-demo-button" type="button">Reset demo data</button>
+        </div>
+        <details class="menu-management">
+            <summary>Manage menu availability</summary>
+            <div class="menu-management-content"><p>Choose which drinks customers can currently order.</p><div class="staff-menu-list" id="staff-menu-list"></div></div>
+        </details>
+        <main><p id="empty-orders-message">There are no orders yet.</p><div class="orders-list" id="orders-list"></div></main>
+    </div>
+    <script src="menu-data.js"></script>
+    <script src="demo-store.js"></script>
+    <script src="staff.js"></script>
+</body>
+</html>
