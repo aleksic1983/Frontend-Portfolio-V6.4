@@ -1,89 +1,189 @@
 <!DOCTYPE html>
-
 <html lang="en-GB">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="Sasa Aleksic — frontend developer in London building responsive websites and interactive web applications." name="description"/>
-<meta content="#faf9f6" name="theme-color"/>
-<title>Sasa Aleksic — Frontend Developer</title>
-<link href="assets/styles.css" rel="stylesheet"/>
-<script defer="" src="assets/main.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sasa Aleksic — Frontend Developer</title>
+  <meta name="description" content="Sasa Aleksic, frontend developer in London. Responsive, accessible web apps built with HTML, CSS and JavaScript, with case studies and live demos.">
+  <meta name="theme-color" content="#faf9f6">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sasa Aleksic — Frontend Developer">
+  <meta property="og:description" content="Frontend developer in London. Projects, case studies and live demos.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/main.js"></script>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header wrap">
-<a aria-label="Sasa Aleksic, homepage" class="wordmark" href="index.html">Sasa Aleksic<span class="dot">.</span></a>
-<nav aria-label="Main navigation" class="site-nav">
-<a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a>
-</nav>
-</header>
-<main id="main">
-<section aria-labelledby="hero-title" class="hero wrap">
-<div class="eyebrow"><span aria-hidden="true" class="status-dot"></span> FRONTEND DEVELOPER <span class="eyebrow-sep">/</span> LONDON, UK</div>
-<h1 id="hero-title">Thoughtful websites.<br/><span class="muted">Useful experiences.</span></h1>
-<p class="hero-copy">I'm Sasa, a frontend developer focused on building responsive, accessible and practical web experiences using HTML, CSS and JavaScript.</p>
-<div class="hero-actions"><a class="button button-dark" href="#projects">Explore my work <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/aleksic1983" rel="noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a></div>
-</section>
-<section aria-labelledby="projects-title" class="section wrap" id="projects">
-<div class="section-heading"><div><p class="section-kicker">01 / WORK</p><h2 id="projects-title">Selected projects</h2></div><p>Practical projects, clear user journeys and the decisions behind them.</p></div>
-<article class="project-feature">
-<div aria-label="Screenshots of the SOL salon administration and customer booking interfaces" class="project-art sol-art sol-real-art" role="img"><img alt="SOL administrator access and user roles interface" class="sol-feature-admin" loading="lazy" src="assets/screenshots/sol-admin-access.jpg"/><img alt="SOL customer app home screen showing the main booking landing page" class="sol-feature-customer" loading="lazy" src="assets/screenshots/sol-customer-home.png"/></div>
-<div class="project-content"><div class="project-meta"><span>FEATURED PROJECT</span><span>01 / 04</span></div><h3>SOL <span>—</span> Salon Booking &amp; Management</h3><p>A two-sided web app: clients book appointments, while salon staff manage schedules, treatments, client records and loyalty rewards. A portfolio demonstration of a multi-step booking journey and an admin interface for appointments, staff, client records and loyalty.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive UI</span><span>Supabase (original app)</span></div><a class="project-link" href="projects/sol.html">View case study <span aria-hidden="true">↗</span></a></div>
-</article>
-<article class="project-feature luna-feature"><div aria-label="Real screenshots of Luna administration and customer booking" class="project-art sol-art sol-real-art luna-real-art"><img alt="Luna admin monthly appointment calendar" class="sol-feature-admin" loading="lazy" src="assets/screenshots/luna-admin-month.jpg"/><img alt="Luna customer booking homepage on a mobile screen" class="sol-feature-customer" loading="lazy" src="assets/screenshots/luna-customer-home.jpg"/></div><div class="project-content"><div class="project-meta"><span>PROJECT / 02</span><span>02 / 04</span></div><h3>Luna <span>—</span> Appointment Booking System</h3><p>A focused booking app for independent professionals. Customers can choose a treatment, book an available time and cancel appointments, while staff manage their schedule in a simple admin interface.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive UI</span><span>Supabase (original app)</span></div><a class="project-link" href="projects/luna.html">View case study <span aria-hidden="true">↗</span></a></div></article>
-<article class="project-feature real-estate-feature">
-<div class="project-art real-estate-card-art"><video class="real-estate-card-video" controls muted loop playsinline preload="none" width="960" height="720" data-poster="assets/screenshots/real-estate-building-overview.jpg" aria-label="Watch the 3D Real Estate building rotation"><source data-src="assets/video/real-estate-building-rotation.mp4" type="video/mp4"/>Your browser does not support embedded video.</video></div>
-<div class="project-content real-estate-feature-content"><div class="project-meta"><span>PROJECT / 03 · LIVE DEMO</span><span>03 / 04</span></div><h3>3D Real Estate <span>—</span> Interactive Property Explorer</h3><p>A browser-based property showcase with an interactive 3D building, apartment selection, comparison and interior exploration.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Blender</span></div><div class="secondary-actions"><a class="project-link" href="projects/real-estate.html">View case study <span aria-hidden="true">↗</span></a><a class="project-link" href="https://digital-nest-3d-real-estate-en.netlify.app/" rel="noopener noreferrer" target="_blank">Explore live demo <span aria-hidden="true">↗</span></a></div></div>
-</article>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<article class="project-feature qr-ordering-feature">
-<div aria-label="Customer menu and café staff order dashboard screenshots" class="project-art qr-ordering-art">
-<img class="qr-staff-screen" src="assets/screenshots/qr-ordering-staff.png" alt="North Café staff dashboard showing an incoming order and status controls" loading="lazy"/>
-<img class="qr-customer-screen" src="assets/screenshots/qr-ordering-customer.png" alt="North Café mobile menu with drink categories and add buttons" loading="lazy"/>
-</div>
-<div class="project-content"><div class="project-meta"><span>PROJECT / 04 · LOCAL DEMO</span><span>04 / 04</span></div><h3>QR Ordering <span>—</span> Café Ordering System</h3><p>A two-sided café ordering experience. Customers browse a table-specific menu and place orders, while staff manage incoming orders, update their progress and control menu availability.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>localStorage</span><span>Supabase (original app)</span></div><div class="secondary-actions"><a class="project-link" href="projects/qr-ordering.html">View case study <span aria-hidden="true">↗</span></a></div></div>
-</article>
-</section>
-<section class="about-section" id="about">
-<div class="wrap about-grid">
-<div><p class="section-kicker">02 / ABOUT</p><h2>Curious about how things work.<br/><span class="muted">Committed to making them better.</span></h2></div>
-<div class="about-copy">
-<p>I'm a London-based frontend developer focused on building responsive websites and interactive web applications using HTML, CSS and JavaScript.</p>
-<p>Coming from a career in hospitality, I bring practical experience in problem-solving, working under pressure and understanding user needs.</p>
-<p>My projects include appointment booking systems, a café QR ordering flow, administration dashboards and an interactive 3D real estate application.</p>
-<p>I enjoy building practical solutions that combine functionality, clear design and intuitive user experiences. My work has given me hands-on experience with responsive layouts, JavaScript interactions, data handling and working with 3D models.</p>
-<p>I'm looking for an opportunity to grow as a junior frontend developer, contribute to a development team and continue developing my technical skills.</p>
-<div class="skills-groups" aria-label="Technical skills">
-<div class="skills-group"><h3>Frontend Development</h3><div class="skills"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Responsive Design</span><span>Mobile-first Development</span></div></div>
-<div class="skills-group"><h3>Development Tools</h3><div class="skills"><span>VS Code</span><span>Git</span><span>GitHub</span><span>GitHub Desktop</span><span>Chrome DevTools</span><span>Netlify</span></div></div>
-<div class="skills-group"><h3>3D &amp; Design</h3><div class="skills"><span>SketchUp</span><span>Blender</span><span>3D Modelling</span></div></div>
-<div class="skills-group"><h3>Additional Experience</h3><div class="skills"><span>AI-assisted Development</span><span>UI Testing</span><span>Debugging</span></div></div>
-</div>
-<div class="certificates" aria-labelledby="certificates-title">
-<h3 id="certificates-title">Courses &amp; Certifications</h3>
-<div class="certificate-list">
-<a class="certificate-item" href="assets/certificates/scrimba-html-css.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open Scrimba HTML and CSS certificate PDF in a new tab"><span>Scrimba · Certificate</span><strong>HTML &amp; CSS <span class="certificate-arrow" aria-hidden="true">↗</span></strong></a>
-<a class="certificate-item" href="assets/certificates/scrimba-javascript.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open Scrimba JavaScript certificate PDF in a new tab"><span>Scrimba · Certificate</span><strong>JavaScript <span class="certificate-arrow" aria-hidden="true">↗</span></strong></a>
-<a class="certificate-item" href="assets/certificates/scrimba-responsive-web-design.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open Scrimba Responsive Web Design certificate PDF in a new tab"><span>Scrimba · Certificate</span><strong>Responsive Web Design <span class="certificate-arrow" aria-hidden="true">↗</span></strong></a>
-<a class="certificate-item" href="assets/certificates/scrimba-flexbox.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open Scrimba Learn Flexbox certificate PDF in a new tab"><span>Scrimba · Certificate</span><strong>Learn Flexbox <span class="certificate-arrow" aria-hidden="true">↗</span></strong></a>
-</div>
-</div>
-</div></div>
-</section>
-<section class="contact wrap" id="contact">
-<p class="section-kicker">03 / CONTACT</p>
-<h2>Let's work together.</h2>
-<p>I'm currently looking for junior frontend developer opportunities in the UK.</p>
-<p>If you're hiring or would like to discuss my projects, feel free to get in touch.</p>
-<div class="contact-links">
-<a href="mailto:aleksicsasa457@gmail.com">Email ↗</a>
-<a href="https://github.com/aleksic1983" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-<a href="https://www.linkedin.com/in/sasa-aleksic-247660345/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-<a href="assets/cv/Sasa_Aleksic_Junior_Frontend_CV.pdf" download="Sasa_Aleksic_Junior_Frontend_CV.pdf">Download CV ↓</a>
-</div>
-</section>
-</main>
-<footer class="site-footer wrap"><span>© <span data-year="">2026</span> Sasa Aleksic</span><span>Built with HTML, CSS &amp; JavaScript</span><a href="#main">Back to top ↑</a></footer>
+  <header class="site-header wrap">
+    <a class="wordmark" href="index.html" aria-label="Sasa Aleksic, homepage">Sasa Aleksic<span class="dot">.</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Open to work <span class="eyebrow-sep" aria-hidden="true">/</span> London, UK</p>
+      <h1 id="hero-title">Hi, I’m Sasa.<br><span class="muted">Frontend developer.</span></h1>
+      <p class="hero-copy">I build responsive, accessible web interfaces with HTML, CSS and JavaScript, from customer-facing booking and ordering flows to the dashboards staff use every day. Before development I worked in hospitality, which taught me to focus on what users actually need.</p>
+      <div class="hero-actions">
+        <a class="button button-dark" href="#projects">View projects <span aria-hidden="true">↓</span></a>
+        <a class="text-link" href="assets/cv/Sasa_Aleksic_Junior_Frontend_CV.pdf" download="Sasa_Aleksic_Frontend_Developer_CV.pdf">Download CV</a>
+        <a class="text-link" href="https://github.com/aleksic1983" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="section wrap" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">01 / Work</p>
+          <h2 id="projects-title">Selected projects</h2>
+        </div>
+        <p>Each project has a case study and a demo you can try in the browser.</p>
+      </div>
+
+      <div class="project-list">
+        <article class="project-card">
+          <div class="project-art" role="img" aria-label="SOL admin dashboard and customer booking app">
+            <img class="shot-desktop" src="assets/screenshots/sol-admin-access.jpg" alt="" loading="lazy">
+            <img class="shot-phone" src="assets/screenshots/sol-customer-home.png" alt="" loading="lazy">
+          </div>
+          <div class="project-content">
+            <p class="project-meta"><span>Booking &amp; management</span><span>01</span></p>
+            <h3>SOL <span>— Salon Booking</span></h3>
+            <p>A two-sided salon app. Customers book treatments in a few steps; staff manage the calendar, client records, treatments and loyalty rewards from one dashboard.</p>
+            <ul class="tags" aria-label="Technologies">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Supabase</li>
+            </ul>
+            <div class="project-links">
+              <a class="project-link" href="projects/sol.html">Case study <span aria-hidden="true">→</span></a>
+              <a class="project-link" href="demos/sol/demo-start.html" target="_blank" rel="noopener noreferrer">Live demo <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-art" role="img" aria-label="Luna admin calendar and customer booking app">
+            <img class="shot-desktop" src="assets/screenshots/luna-admin-month.jpg" alt="" loading="lazy">
+            <img class="shot-phone" src="assets/screenshots/luna-customer-home.jpg" alt="" loading="lazy">
+          </div>
+          <div class="project-content">
+            <p class="project-meta"><span>Appointment booking</span><span>02</span></p>
+            <h3>Luna <span>— Appointment Booking</span></h3>
+            <p>A focused booking app for independent professionals. Customers pick a treatment and a free slot or cancel a booking; the owner manages the schedule in a simple admin view.</p>
+            <ul class="tags" aria-label="Technologies">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>PWA</li><li>Supabase</li>
+            </ul>
+            <div class="project-links">
+              <a class="project-link" href="projects/luna.html">Case study <span aria-hidden="true">→</span></a>
+              <a class="project-link" href="demos/luna/index.html" target="_blank" rel="noopener noreferrer">Live demo <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-art project-art-video">
+            <video class="card-video" muted loop playsinline preload="none" poster="assets/screenshots/real-estate-building-overview.jpg" aria-label="3D building rotating in the Real Estate explorer">
+              <source data-src="assets/video/real-estate-building-rotation.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="project-content">
+            <p class="project-meta"><span>Interactive 3D</span><span>03</span></p>
+            <h3>3D Real Estate <span>— Property Explorer</span></h3>
+            <p>A browser-based property showcase: rotate a 3D building, pick and compare apartments, then step inside the floor plans and an interior walkthrough.</p>
+            <ul class="tags" aria-label="Technologies">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Blender</li><li>GLB models</li>
+            </ul>
+            <div class="project-links">
+              <a class="project-link" href="projects/real-estate.html">Case study <span aria-hidden="true">→</span></a>
+              <a class="project-link" href="https://digital-nest-3d-real-estate-en.netlify.app/" target="_blank" rel="noopener noreferrer">Live demo <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-art" role="img" aria-label="North Café staff order dashboard and customer menu">
+            <img class="shot-desktop" src="assets/screenshots/qr-ordering-staff.png" alt="" loading="lazy">
+            <img class="shot-phone" src="assets/screenshots/qr-ordering-customer.png" alt="" loading="lazy">
+          </div>
+          <div class="project-content">
+            <p class="project-meta"><span>Café ordering</span><span>04</span></p>
+            <h3>QR Ordering <span>— Café System</span></h3>
+            <p>Customers scan a table QR code, browse the menu and order. Staff see orders arrive live, move them through each stage and switch menu items on or off.</p>
+            <ul class="tags" aria-label="Technologies">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>localStorage</li><li>Supabase</li>
+            </ul>
+            <div class="project-links">
+              <a class="project-link" href="projects/qr-ordering.html">Case study <span aria-hidden="true">→</span></a>
+              <a class="project-link" href="demos/qr-ordering/index.html?table=1" target="_blank" rel="noopener noreferrer">Live demo <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-section" id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div>
+          <p class="section-kicker">02 / About</p>
+          <h2 id="about-title">From hospitality<br><span class="muted">to frontend.</span></h2>
+        </div>
+        <div class="about-copy">
+          <p>I spent years in hospitality, where I learned to solve problems quickly, stay calm under pressure and pay attention to what people actually need. Now I bring that to building for the web.</p>
+          <p>My projects focus on everyday business tasks: booking appointments, ordering at a café table and exploring property. I care about clear user journeys, responsive layouts that work on any phone, and the admin side that staff use every day.</p>
+          <p>I'm looking for a frontend developer role in the UK where I can contribute to a team and keep growing.</p>
+
+          <div class="skills-groups" aria-label="Skills">
+            <div class="skills-group">
+              <h3>Frontend</h3>
+              <ul class="tags"><li>HTML5</li><li>CSS3</li><li>JavaScript (ES6+)</li><li>Responsive design</li><li>Accessibility</li></ul>
+            </div>
+            <div class="skills-group">
+              <h3>Data &amp; tools</h3>
+              <ul class="tags"><li>Git &amp; GitHub</li><li>Supabase</li><li>localStorage</li><li>Netlify</li><li>Chrome DevTools</li></ul>
+            </div>
+            <div class="skills-group">
+              <h3>3D</h3>
+              <ul class="tags"><li>Blender</li><li>SketchUp</li></ul>
+            </div>
+          </div>
+
+          <p class="certificates">
+            <span>Courses (Scrimba):</span>
+            <a href="assets/certificates/scrimba-html-css.pdf" target="_blank" rel="noopener noreferrer">HTML &amp; CSS</a>
+            <a href="assets/certificates/scrimba-javascript.pdf" target="_blank" rel="noopener noreferrer">JavaScript</a>
+            <a href="assets/certificates/scrimba-responsive-web-design.pdf" target="_blank" rel="noopener noreferrer">Responsive Web Design</a>
+            <a href="assets/certificates/scrimba-flexbox.pdf" target="_blank" rel="noopener noreferrer">Flexbox</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact wrap" id="contact" aria-labelledby="contact-title">
+      <p class="section-kicker">03 / Contact</p>
+      <h2 id="contact-title">Let's work together.</h2>
+      <p>I'm looking for frontend developer roles in the UK. If you're hiring or want to talk about my projects, get in touch.</p>
+      <div class="contact-links">
+        <a href="mailto:aleksicsasa457@gmail.com">Email <span aria-hidden="true">↗</span></a>
+        <a href="https://www.linkedin.com/in/sasa-aleksic-247660345/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/aleksic1983" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="assets/cv/Sasa_Aleksic_Junior_Frontend_CV.pdf" download="Sasa_Aleksic_Frontend_Developer_CV.pdf">Download CV <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <span>© <span data-year>2026</span> Sasa Aleksic</span>
+    <span>Built with HTML, CSS &amp; JavaScript</span>
+    <a href="#main">Back to top ↑</a>
+  </footer>
 </body>
 </html>
